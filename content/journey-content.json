@@ -201,7 +201,7 @@
             }
           ],
           "term": "null-result",
-          "detail": "Tool calls: 82, 117, 86, 116. With a sandbox event: 79, 93, 80, 111. The calls with no event were 16 `submit` calls, 20 calls after the container stopped in run B, and 2 `text_editor` calls. The site checks the tool calls and the calls with an event against the ledger, the repository's file of counts, by id. The split of the 38 calls with no event is from the README and has no ledger id.",
+          "detail": "Tool calls: 82, 117, 86, 116. With a sandbox event: 79, 93, 80, 111. The calls with no event were 16 `submit` calls, 20 calls after the container stopped in run B, and 2 `text_editor` calls. The site checks the tool calls and the calls with an event against the ledger, the repository's file of counts, by id. The split of the 38 calls with no event is from the write-up and has no ledger id.",
           "step": 5
         },
         {

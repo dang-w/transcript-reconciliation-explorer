@@ -57,7 +57,7 @@ Each source under a box or a line is a link to that file in the source repositor
 - That the pages look right. The tests check the text, the structure and the colours of each page by rule. No
   test looks at a page.
 - 3 numbers of the first lap have no id in the ledger: the split of the 38 tool calls that had no sandbox event.
-  Their source is the README of the source repository.
+  Their source is the write-up.
 
 ## Commands
 
