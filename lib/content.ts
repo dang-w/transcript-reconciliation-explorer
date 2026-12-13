@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Pin } from "./ledger.js";
+import { writeupHeadings } from "./writeup.js";
 
 export interface Count {
   id: string;
@@ -89,7 +90,7 @@ export interface PageText {
     /** Definitions copied word for word from the write-up. */
     base: { word: string; definition: string }[];
   };
-  writeup: { title: string };
+  writeup: { title: string; contents: string };
 }
 
 export interface Content {
@@ -142,7 +143,7 @@ export interface SiteData {
   postmortem: (Omit<PostmortemLine, "sources"> & { sources: SiteSource[] })[];
   whatChangesNextTime: Content["whatChangesNextTime"] | null;
   /** The write-up as HTML, made from the author's file when the site is built. */
-  writeup: { html: string };
+  writeup: { html: string; headings: { id: string; text: string }[] };
 }
 
 export function readContent(root: string): Content {
@@ -269,6 +270,6 @@ export function buildSiteData(content: Content, pin: Pin, writeupHtml: string): 
     })),
     // The section is the author's to write. Until then the site does not hold it.
     whatChangesNextTime: next.status === "author to write" ? null : next,
-    writeup: { html: writeupHtml },
+    writeup: { html: writeupHtml, headings: writeupHeadings(writeupHtml) },
   };
 }

@@ -1,4 +1,4 @@
-// The frame of every page: one navigation bar with four entries, the page, and the ledger line.
+// The frame of every page: one navigation bar with four entries, and the page.
 import type { SiteData } from "../../lib/content";
 import { LoopPage } from "./LoopPage";
 import { PostmortemPage } from "./PostmortemPage";
@@ -43,13 +43,6 @@ export function Site({ data, page, home }: { data: SiteData; page: PageId; home:
         {page === "words" && <WordsPage data={data} />}
         {page === "writeup" && <WriteupPage data={data} />}
       </main>
-      <footer className="foot">
-        <p>
-          Ledger <a href={`${data.pin.source}/tree/${data.pin.tag}`}>{data.pin.tag}</a>
-          {". "}
-          {data.countsChecked} counts checked by id when the site was built.
-        </p>
-      </footer>
     </>
   );
 }

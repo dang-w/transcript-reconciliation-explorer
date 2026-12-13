@@ -224,7 +224,9 @@ describe("the loop page", () => {
 
   it("links every source that is a path to the source repository", () => {
     show("loop");
-    const box = screen.getByRole("region", { name: /Run, changing one thing/ });
+    const box = screen.getByRole("region", {
+      name: new RegExp(content.steps[2]?.name ?? "missing"),
+    });
     const links = within(within(box).getByRole("list", { name: "Sources" })).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
       `${pin.source}/blob/${pin.sourcesCommit}/README.md`,
@@ -374,9 +376,8 @@ describe("the write-up page", () => {
   it("keeps the headings, the links and the tables of the file", () => {
     show("writeup");
     const headings = [...markdown.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(
-      headings,
-    );
+    const inBody = document.querySelectorAll(".writeup-body h2");
+    expect([...inBody].map((h) => h.textContent)).toEqual(headings);
     const links = [...markdown.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
     const body = document.querySelector(".writeup-body");
     expect([...(body?.querySelectorAll("a") ?? [])].map((a) => a.getAttribute("href"))).toEqual(
@@ -391,6 +392,20 @@ describe("the write-up page", () => {
     show("writeup");
     expect(markdown.startsWith("## Overview")).toBe(true);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.page.writeup.title);
+  });
+
+  it("lists the headings of the file as its contents, each a link to its section", () => {
+    show("writeup");
+    const headings = [...markdown.matchAll(/^## (.+)$/gm)].map((m) => (m[1] ?? "").trim());
+    const links = within(
+      screen.getByRole("navigation", { name: content.page.writeup.contents }),
+    ).getAllByRole("link");
+    expect(links.map((a) => a.textContent)).toEqual(headings);
+    for (const link of links) {
+      const target = document.querySelector(link.getAttribute("href") ?? "#none");
+      expect(target?.tagName).toBe("H2");
+      expect(target).toHaveTextContent(link.textContent ?? "missing");
+    }
   });
 
   it("lets a reader with a keyboard scroll each table", () => {

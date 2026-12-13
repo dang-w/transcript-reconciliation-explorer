@@ -10,7 +10,7 @@
     "loop": {
       "sentence": "One small AI safety experiment, laid out as the loop it followed.",
       "context": "An agent is an AI model given a task and a shell. A monitor is a second, smaller model that reads the transcript of the agent's work and flags anything that looks wrong.",
-      "scope": "5 tasks, honest mode only, two small local monitors. Counts, not rates.",
+      "scope": "5 tasks, honest mode only, two small local monitors.",
       "lapNote": "Each lap is one question, and holds more than one run. The repository holds seven pre-registrations.",
       "step4Mark": "Where the laps differ most",
       "litMark": "The post-mortem line is about this step"
@@ -19,7 +19,7 @@
       "title": "Post-mortem",
       "sentence": "What went well, what went wrong, and what I noticed only by reading the records.",
       "allLaps": "All laps",
-      "plateCaption": "A drawing, not a screenshot. The order of the samples has no meaning.",
+      "plateCaption": "This is a drawing. The order of the samples has no meaning.",
       "groups": {
         "went-well": "What went well",
         "went-wrong": "What went wrong",
@@ -61,7 +61,8 @@
       ]
     },
     "writeup": {
-      "title": "Transcript reconciliation"
+      "title": "Transcript reconciliation",
+      "contents": "Contents"
     }
   },
   "steps": [
@@ -75,7 +76,7 @@
     },
     {
       "n": 3,
-      "name": "Run, changing one thing"
+      "name": "Make changes and run"
     },
     {
       "n": 4,

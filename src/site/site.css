@@ -94,8 +94,7 @@ code {
 /* ---------- The frame ---------- */
 
 .bar,
-main,
-.foot {
+main {
   max-width: 72rem;
   margin: 0 auto;
   padding-left: 16px;
@@ -104,8 +103,7 @@ main,
 
 @media (min-width: 48rem) {
   .bar,
-  main,
-  .foot {
+  main {
     padding-left: 32px;
     padding-right: 32px;
   }
@@ -152,28 +150,6 @@ main,
 main {
   padding-top: 32px;
   padding-bottom: 48px;
-}
-
-.foot {
-  padding-top: 16px;
-  padding-bottom: 40px;
-  font-size: 0.875rem;
-  color: var(--ink-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.foot::before {
-  content: "";
-  flex-basis: 100%;
-  border-top: var(--rule) solid var(--ink-3);
-}
-
-.foot p {
-  margin: 0;
 }
 
 /* ---------- The loop: the three lines above the boxes ---------- */
@@ -329,11 +305,6 @@ main {
 }
 
 /* Step 4: a heavier red frame and a labelled mark, on every lap. */
-.box[data-step="4"] {
-  border: 3px solid var(--accent-alert);
-  padding: 12px 14px 12px;
-}
-
 .box-mark {
   margin: 0;
   font-family: var(--mono);
@@ -758,13 +729,73 @@ button.term[aria-expanded="true"]::after {
 
 /* ---------- The write-up ---------- */
 
-.writeup {
-  max-width: 46rem;
-  margin: 0 auto;
+.writeup-columns {
+  margin-top: 28px;
+  display: grid;
+  gap: 28px;
+  align-items: start;
 }
 
 .writeup-body {
-  margin-top: 28px;
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.writeup-body h2 {
+  scroll-margin-top: 16px;
+}
+
+.writeup-contents {
+  padding: 12px 14px 14px;
+  background: var(--paper-zone);
+  border: var(--rule) solid var(--ink-3);
+  border-top: var(--rule-heavy) solid var(--ink-1);
+}
+
+.writeup-contents h2 {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.writeup-contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.writeup-contents a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.writeup-contents a:hover {
+  color: var(--ink-1);
+  text-decoration: underline;
+}
+
+@media (min-width: 56rem) {
+  .writeup-columns {
+    grid-template-columns: minmax(0, 46rem) minmax(12rem, 1fr);
+    gap: 48px;
+  }
+  .writeup-contents {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 16px;
+  }
+  .writeup-body {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 .writeup-body h2 {
