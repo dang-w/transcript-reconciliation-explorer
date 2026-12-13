@@ -96,9 +96,9 @@ describe("every page", () => {
       const links = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("link");
       expect(links.map((a) => a.textContent)).toEqual([
         "The loop",
+        "Write-up",
         "Post-mortem",
-        "Ten words",
-        "The write-up",
+        "Definitions",
       ]);
       expect(links.filter((a) => a.getAttribute("aria-current") === "page")).toHaveLength(1);
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -190,7 +190,7 @@ describe("the loop page", () => {
     expect(box).toHaveTextContent(term.youAlreadyCallIt.text);
     expect(box).toHaveTextContent(term.inThisProject);
     expect(box).toHaveTextContent(term.theDayItWasTested);
-    expect(within(box).getByRole("link", { name: /in Ten words/ })).toHaveAttribute(
+    expect(within(box).getByRole("link", { name: /in Definitions/ })).toHaveAttribute(
       "href",
       "./words/#pilot",
     );

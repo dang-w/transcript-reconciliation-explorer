@@ -7,9 +7,9 @@ import { WriteupPage } from "./WriteupPage";
 
 export const PAGES = [
   { id: "loop", label: "The loop", path: "" },
+  { id: "writeup", label: "Write-up", path: "write-up/" },
   { id: "postmortem", label: "Post-mortem", path: "post-mortem/" },
-  { id: "words", label: "Ten words", path: "words/" },
-  { id: "writeup", label: "The write-up", path: "write-up/" },
+  { id: "words", label: "Definitions", path: "words/" },
 ] as const;
 
 export type PageId = (typeof PAGES)[number]["id"];

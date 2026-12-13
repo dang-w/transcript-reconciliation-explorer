@@ -73,7 +73,7 @@ function Box({
             <div className="box-entry" id={entryId}>
               <TermEntry term={term} />
               <p className="box-entry-link">
-                <a href={`${home}words/#${term.id}`}>{term.word} in Ten words</a>
+                <a href={`${home}words/#${term.id}`}>{term.word} in Definitions</a>
               </p>
             </div>
           )}

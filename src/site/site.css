@@ -758,9 +758,13 @@ button.term[aria-expanded="true"]::after {
 
 /* ---------- The write-up ---------- */
 
+.writeup {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
 .writeup-body {
   margin-top: 28px;
-  max-width: 46rem;
 }
 
 .writeup-body h2 {

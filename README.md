@@ -10,7 +10,7 @@ AWAITS DAN'S PASS
 
 |                    |                                                                                                                                                                                          |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What it builds     | A static site of four pages: the loop (`/`), the post-mortem (`/post-mortem/`), ten words (`/words/`) and the write-up (`/write-up/`)                                                    |
+| What it builds     | A static site of four pages: the loop (`/`), the post-mortem (`/post-mortem/`), the definitions (`/words/`) and the write-up (`/write-up/`)                                              |
 | Content            | Two files. `content/journey-content.json` holds all text of pages 1 to 3. `content/writeup.md` is the author's write-up, which is page 4                                                 |
 | Data               | `vendor/ledger/`: ledger version 2 of the source repository, copied from its tag `ledger-v2`. `ledger.pin.json` records the tag, the commit and the SHA-256 of each vendored file        |
 | Counts             | Each count listed in the content file has an id, a value and an `of`. The build reads the same id from `vendor/ledger/counts.json` and stops if the value or the `of` differs. 45 counts |
