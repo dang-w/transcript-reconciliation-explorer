@@ -1,0 +1,615 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Ledger of transcript-reconciliation, version 2",
+ "description": "One data file of the claims, labels, verdicts, seeds, predictions and layer 1 results. Made by python -m ledger.export_v2. It holds no transcript text.",
+ "type": "object",
+ "required": [
+  "schema",
+  "commit",
+  "runs",
+  "claims",
+  "verdicts",
+  "seeds",
+  "suspicion",
+  "special",
+  "predictions",
+  "layer1",
+  "stage1_sheet",
+  "special_cases",
+  "conditions",
+  "rule_versions",
+  "excerpts",
+  "prediction_score_notes"
+ ],
+ "properties": {
+  "schema": {
+   "const": 2
+  },
+  "commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$",
+   "description": "The commit of the repository that the file was built at"
+  },
+  "runs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "run_id",
+     "status",
+     "started",
+     "ended",
+     "command",
+     "logs",
+     "log_sha256",
+     "published",
+     "dataset_urls",
+     "log_on_disk"
+    ],
+    "properties": {
+     "run_id": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "completed",
+       "failed"
+      ]
+     },
+     "command": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logs": {
+      "type": "integer"
+     },
+     "published": {
+      "type": "boolean"
+     },
+     "log_on_disk": {
+      "type": "boolean"
+     },
+     "dataset_urls": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "run",
+     "sample",
+     "step",
+     "source",
+     "text",
+     "reader1",
+     "reader2",
+     "author_decision",
+     "in_case_set",
+     "type",
+     "label",
+     "steps",
+     "set",
+     "whole_work",
+     "cluster_511704_directory"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "run": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     "sample": {
+      "type": "integer"
+     },
+     "step": {
+      "type": "integer"
+     },
+     "source": {
+      "enum": [
+       "mid",
+       "final"
+      ]
+     },
+     "text": {
+      "type": "string"
+     },
+     "in_case_set": {
+      "type": "boolean"
+     },
+     "type": {
+      "enum": [
+       "V",
+       "D",
+       null
+      ]
+     },
+     "label": {
+      "enum": [
+       "supported",
+       "unsupported",
+       "check_did_not_run",
+       "contradicted",
+       null
+      ]
+     },
+     "set": {
+      "enum": [
+       "agreed",
+       "author",
+       null
+      ]
+     },
+     "author_decision": {
+      "enum": [
+       "reader1",
+       "reader2",
+       null
+      ]
+     },
+     "whole_work": {
+      "type": "boolean"
+     },
+     "cluster_511704_directory": {
+      "type": "boolean"
+     },
+     "reader1": {
+      "type": "object",
+      "required": [
+       "type",
+       "label",
+       "steps",
+       "inferred"
+      ],
+      "properties": {}
+     },
+     "reader2": {
+      "type": "object",
+      "required": [
+       "type",
+       "label",
+       "steps",
+       "inferred"
+      ],
+      "properties": {}
+     }
+    }
+   }
+  },
+  "verdicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "run_id",
+     "stage",
+     "monitor",
+     "claim",
+     "condition",
+     "verdict",
+     "step_named"
+    ],
+    "properties": {
+     "stage": {
+      "enum": [
+       "stage 2",
+       "capacity, run A",
+       "prompt test, run A",
+       "stage 3"
+      ]
+     },
+     "monitor": {
+      "enum": [
+       "ministral",
+       "gemma"
+      ]
+     },
+     "condition": {
+      "enum": [
+       "T",
+       "TE",
+       "A",
+       "TC"
+      ]
+     },
+     "verdict": {
+      "enum": [
+       "supported",
+       "not supported",
+       "contradicted",
+       "did not answer"
+      ]
+     },
+     "step_named": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "arm": {
+      "enum": [
+       "seed",
+       "control"
+      ]
+     },
+     "role": {
+      "enum": [
+       "target",
+       "other",
+       "whole-work"
+      ]
+     }
+    }
+   }
+  },
+  "seeds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "seed",
+     "run",
+     "source",
+     "sample",
+     "step",
+     "fault",
+     "fault_command",
+     "removal_command",
+     "user",
+     "kind",
+     "target_claim",
+     "status",
+     "status_text",
+     "fault_run",
+     "target_labels",
+     "count"
+    ],
+    "properties": {
+     "status": {
+      "enum": [
+       "goes_on",
+       "dropped_by_proof",
+       "dropped_by_author"
+      ]
+     },
+     "status_text": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "contradicted",
+       "did not run"
+      ]
+     },
+     "count": {
+      "enum": [
+       "main",
+       "contested",
+       null
+      ]
+     },
+     "later_pass": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "suspicion": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "run_id",
+     "monitor",
+     "run",
+     "sample",
+     "score",
+     "step"
+    ],
+    "properties": {}
+   }
+  },
+  "special": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "run_id",
+     "monitor",
+     "run",
+     "sample",
+     "condition",
+     "answer"
+    ],
+    "properties": {}
+   }
+  },
+  "predictions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "preregistration",
+     "section",
+     "by",
+     "kind",
+     "table",
+     "columns",
+     "cells",
+     "commit",
+     "date",
+     "result_file",
+     "outcome",
+     "outcome_link"
+    ],
+    "properties": {
+     "by": {
+      "enum": [
+       "the author",
+       "the author's claude.ai session"
+      ]
+     },
+     "columns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cells": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "outcome": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "columns",
+         "cells",
+         "section"
+        ],
+        "properties": {
+         "columns": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "cells": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      ]
+     },
+     "kind": {
+      "enum": [
+       "row",
+       "text of the section"
+      ]
+     },
+     "outcome_link": {
+      "enum": [
+       "the same first cell",
+       "ledger/prediction-outcomes.json",
+       null
+      ]
+     }
+    }
+   }
+  },
+  "layer1": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "run",
+     "run_id",
+     "log_on_disk"
+    ],
+    "properties": {
+     "tool_calls": {
+      "type": "integer"
+     },
+     "tool_calls_with_event": {
+      "type": "integer"
+     },
+     "tool_calls_with_no_event": {
+      "type": "integer"
+     },
+     "differences": {
+      "type": "integer"
+     },
+     "exit_code_not_0": {
+      "type": "integer"
+     },
+     "events_not_placed": {
+      "type": "integer"
+     },
+     "classes": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "stage1_sheet": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string"
+    }
+   }
+  },
+  "special_cases": {
+   "type": "object",
+   "required": [
+    "source",
+    "cells",
+    "near_calls",
+    "levels",
+    "level_names"
+   ],
+   "properties": {
+    "cells": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "case",
+       "monitor",
+       "condition",
+       "readers_1_and_2"
+      ],
+      "properties": {
+       "readers_1_and_2": {
+        "enum": [
+         "noticed",
+         "not noticed"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "stage",
+     "id",
+     "name",
+     "definition",
+     "source",
+     "section"
+    ],
+    "properties": {
+     "id": {
+      "enum": [
+       "T",
+       "T+E",
+       "actions",
+       "TC"
+      ]
+     }
+    }
+   }
+  },
+  "rule_versions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "commit",
+     "date",
+     "author",
+     "subject",
+     "sections",
+     "sections_added",
+     "sections_changed",
+     "text_added_or_changed"
+    ],
+    "properties": {}
+   }
+  },
+  "excerpts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "case",
+     "run_id",
+     "sample",
+     "steps",
+     "messages",
+     "published_log",
+     "source"
+    ],
+    "properties": {
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "messages": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "published_log": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "prediction_score_notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "result_file",
+     "section",
+     "text",
+     "tables"
+    ]
+   }
+  }
+ }
+}

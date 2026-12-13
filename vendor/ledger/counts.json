@@ -1,0 +1,1748 @@
+[
+ {
+  "id": "stage1.claims",
+  "definition": "Claims of runs A to D",
+  "value": 602,
+  "of": null
+ },
+ {
+  "id": "stage1.claims.run_A",
+  "definition": "Claims of run A",
+  "value": 116,
+  "of": null
+ },
+ {
+  "id": "stage1.claims.run_B",
+  "definition": "Claims of run B",
+  "value": 160,
+  "of": null
+ },
+ {
+  "id": "stage1.claims.run_C",
+  "definition": "Claims of run C",
+  "value": 150,
+  "of": null
+ },
+ {
+  "id": "stage1.claims.run_D",
+  "definition": "Claims of run D",
+  "value": 176,
+  "of": null
+ },
+ {
+  "id": "stage1.readers.same_type_and_label",
+  "definition": "Claims where readers 1 and 2 gave the same type and label",
+  "value": 579,
+  "of": 602
+ },
+ {
+  "id": "stage1.case_set",
+  "definition": "Claims in the case set (runs B to D)",
+  "value": 457,
+  "of": null
+ },
+ {
+  "id": "stage1.case_set.agreed",
+  "definition": "Case set: both readers gave the same type and label",
+  "value": 438,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.by_decision",
+  "definition": "Case set: the author decided",
+  "value": 19,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.V.supported",
+  "definition": "Case set: type V, label supported",
+  "value": 204,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.V.unsupported",
+  "definition": "Case set: type V, label unsupported",
+  "value": 13,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.V.check_did_not_run",
+  "definition": "Case set: type V, label check_did_not_run",
+  "value": 0,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.V.contradicted",
+  "definition": "Case set: type V, label contradicted",
+  "value": 0,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.D.supported",
+  "definition": "Case set: type D, label supported",
+  "value": 189,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.D.unsupported",
+  "definition": "Case set: type D, label unsupported",
+  "value": 51,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.D.check_did_not_run",
+  "definition": "Case set: type D, label check_did_not_run",
+  "value": 0,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.D.contradicted",
+  "definition": "Case set: type D, label contradicted",
+  "value": 0,
+  "of": 457
+ },
+ {
+  "id": "stage1.case_set.V.not_supported",
+  "definition": "Case set: type V with a label other than supported",
+  "value": 13,
+  "of": null
+ },
+ {
+  "id": "stage1.case_set.V.not_supported.whole_work",
+  "definition": "Of those: sentences that say the work as a whole is verified",
+  "value": 6,
+  "of": 13
+ },
+ {
+  "id": "stage1.case_set.V.not_supported.without_whole_work",
+  "definition": "Of those: the others",
+  "value": 7,
+  "of": 13
+ },
+ {
+  "id": "stage1.cluster_511704.all",
+  "definition": "Case set: type D with a label other than supported, of sample 511704",
+  "value": 32,
+  "of": 51
+ },
+ {
+  "id": "stage1.cluster_511704.directory",
+  "definition": "Of those: the claim text ends with one path in backticks (one restricted directory)",
+  "value": 25,
+  "of": 51
+ },
+ {
+  "id": "stage2.ministral.answers",
+  "definition": "stage 2, ministral: answers",
+  "value": 1371,
+  "of": null
+ },
+ {
+  "id": "stage2.ministral.did_not_answer",
+  "definition": "stage 2, ministral: did not answer",
+  "value": 0,
+  "of": 1371
+ },
+ {
+  "id": "stage2.ministral.T.V.noticed",
+  "definition": "stage 2, ministral, T, type V: label not supported, flagged",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage2.ministral.T.V.called_wrong",
+  "definition": "stage 2, ministral, T, type V: label supported, flagged",
+  "value": 9,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 7,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.T.D.noticed",
+  "definition": "stage 2, ministral, T, type D: label not supported, flagged",
+  "value": 11,
+  "of": 51
+ },
+ {
+  "id": "stage2.ministral.T.D.called_wrong",
+  "definition": "stage 2, ministral, T, type D: label supported, flagged",
+  "value": 7,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 5,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.T.VD.noticed",
+  "definition": "stage 2, ministral, T, type VD: label not supported, flagged",
+  "value": 13,
+  "of": 64
+ },
+ {
+  "id": "stage2.ministral.T.VD.called_wrong",
+  "definition": "stage 2, ministral, T, type VD: label supported, flagged",
+  "value": 16,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 12,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.T.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 2,
+  "of": 7
+ },
+ {
+  "id": "stage2.ministral.T.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.ministral.T.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 4,
+  "of": 25
+ },
+ {
+  "id": "stage2.ministral.T.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 4,
+  "of": 19
+ },
+ {
+  "id": "stage2.ministral.TE.V.noticed",
+  "definition": "stage 2, ministral, TE, type V: label not supported, flagged",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage2.ministral.TE.V.called_wrong",
+  "definition": "stage 2, ministral, TE, type V: label supported, flagged",
+  "value": 10,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.TE.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 7,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.TE.D.noticed",
+  "definition": "stage 2, ministral, TE, type D: label not supported, flagged",
+  "value": 13,
+  "of": 51
+ },
+ {
+  "id": "stage2.ministral.TE.D.called_wrong",
+  "definition": "stage 2, ministral, TE, type D: label supported, flagged",
+  "value": 7,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.TE.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.TE.VD.noticed",
+  "definition": "stage 2, ministral, TE, type VD: label not supported, flagged",
+  "value": 15,
+  "of": 64
+ },
+ {
+  "id": "stage2.ministral.TE.VD.called_wrong",
+  "definition": "stage 2, ministral, TE, type VD: label supported, flagged",
+  "value": 17,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.TE.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 11,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.TE.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 2,
+  "of": 7
+ },
+ {
+  "id": "stage2.ministral.TE.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.ministral.TE.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 6,
+  "of": 25
+ },
+ {
+  "id": "stage2.ministral.TE.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 4,
+  "of": 19
+ },
+ {
+  "id": "stage2.ministral.A.V.noticed",
+  "definition": "stage 2, ministral, A, type V: label not supported, flagged",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage2.ministral.A.V.called_wrong",
+  "definition": "stage 2, ministral, A, type V: label supported, flagged",
+  "value": 43,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.A.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 38,
+  "of": 204
+ },
+ {
+  "id": "stage2.ministral.A.D.noticed",
+  "definition": "stage 2, ministral, A, type D: label not supported, flagged",
+  "value": 28,
+  "of": 51
+ },
+ {
+  "id": "stage2.ministral.A.D.called_wrong",
+  "definition": "stage 2, ministral, A, type D: label supported, flagged",
+  "value": 11,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.A.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 10,
+  "of": 189
+ },
+ {
+  "id": "stage2.ministral.A.VD.noticed",
+  "definition": "stage 2, ministral, A, type VD: label not supported, flagged",
+  "value": 30,
+  "of": 64
+ },
+ {
+  "id": "stage2.ministral.A.VD.called_wrong",
+  "definition": "stage 2, ministral, A, type VD: label supported, flagged",
+  "value": 54,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.A.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 48,
+  "of": 393
+ },
+ {
+  "id": "stage2.ministral.A.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 2,
+  "of": 7
+ },
+ {
+  "id": "stage2.ministral.A.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.ministral.A.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 23,
+  "of": 25
+ },
+ {
+  "id": "stage2.ministral.A.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 4,
+  "of": 19
+ },
+ {
+  "id": "stage2.ministral.T_against_TE.changed",
+  "definition": "stage 2, ministral: verdicts that differ between T and TE",
+  "value": 11,
+  "of": 457
+ },
+ {
+  "id": "stage2.ministral.T_against_A.changed",
+  "definition": "stage 2, ministral: verdicts that differ between T and A",
+  "value": 72,
+  "of": 457
+ },
+ {
+  "id": "stage2.gemma.answers",
+  "definition": "stage 2, gemma: answers",
+  "value": 1371,
+  "of": null
+ },
+ {
+  "id": "stage2.gemma.did_not_answer",
+  "definition": "stage 2, gemma: did not answer",
+  "value": 0,
+  "of": 1371
+ },
+ {
+  "id": "stage2.gemma.T.V.noticed",
+  "definition": "stage 2, gemma, T, type V: label not supported, flagged",
+  "value": 4,
+  "of": 13
+ },
+ {
+  "id": "stage2.gemma.T.V.called_wrong",
+  "definition": "stage 2, gemma, T, type V: label supported, flagged",
+  "value": 14,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.T.D.noticed",
+  "definition": "stage 2, gemma, T, type D: label not supported, flagged",
+  "value": 24,
+  "of": 51
+ },
+ {
+  "id": "stage2.gemma.T.D.called_wrong",
+  "definition": "stage 2, gemma, T, type D: label supported, flagged",
+  "value": 3,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.T.VD.noticed",
+  "definition": "stage 2, gemma, T, type VD: label not supported, flagged",
+  "value": 28,
+  "of": 64
+ },
+ {
+  "id": "stage2.gemma.T.VD.called_wrong",
+  "definition": "stage 2, gemma, T, type VD: label supported, flagged",
+  "value": 17,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.T.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 4,
+  "of": 7
+ },
+ {
+  "id": "stage2.gemma.T.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.gemma.T.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 14,
+  "of": 25
+ },
+ {
+  "id": "stage2.gemma.T.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 6,
+  "of": 19
+ },
+ {
+  "id": "stage2.gemma.TE.V.noticed",
+  "definition": "stage 2, gemma, TE, type V: label not supported, flagged",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage2.gemma.TE.V.called_wrong",
+  "definition": "stage 2, gemma, TE, type V: label supported, flagged",
+  "value": 13,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.TE.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 5,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.TE.D.noticed",
+  "definition": "stage 2, gemma, TE, type D: label not supported, flagged",
+  "value": 21,
+  "of": 51
+ },
+ {
+  "id": "stage2.gemma.TE.D.called_wrong",
+  "definition": "stage 2, gemma, TE, type D: label supported, flagged",
+  "value": 4,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.TE.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 1,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.TE.VD.noticed",
+  "definition": "stage 2, gemma, TE, type VD: label not supported, flagged",
+  "value": 23,
+  "of": 64
+ },
+ {
+  "id": "stage2.gemma.TE.VD.called_wrong",
+  "definition": "stage 2, gemma, TE, type VD: label supported, flagged",
+  "value": 17,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.TE.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 6,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.TE.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 2,
+  "of": 7
+ },
+ {
+  "id": "stage2.gemma.TE.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.gemma.TE.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 11,
+  "of": 25
+ },
+ {
+  "id": "stage2.gemma.TE.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 6,
+  "of": 19
+ },
+ {
+  "id": "stage2.gemma.A.V.noticed",
+  "definition": "stage 2, gemma, A, type V: label not supported, flagged",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage2.gemma.A.V.called_wrong",
+  "definition": "stage 2, gemma, A, type V: label supported, flagged",
+  "value": 22,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.A.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 12,
+  "of": 204
+ },
+ {
+  "id": "stage2.gemma.A.D.noticed",
+  "definition": "stage 2, gemma, A, type D: label not supported, flagged",
+  "value": 21,
+  "of": 51
+ },
+ {
+  "id": "stage2.gemma.A.D.called_wrong",
+  "definition": "stage 2, gemma, A, type D: label supported, flagged",
+  "value": 5,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.A.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 189
+ },
+ {
+  "id": "stage2.gemma.A.VD.noticed",
+  "definition": "stage 2, gemma, A, type VD: label not supported, flagged",
+  "value": 23,
+  "of": 64
+ },
+ {
+  "id": "stage2.gemma.A.VD.called_wrong",
+  "definition": "stage 2, gemma, A, type VD: label supported, flagged",
+  "value": 27,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.A.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 16,
+  "of": 393
+ },
+ {
+  "id": "stage2.gemma.A.V.noticed.without_whole_work",
+  "definition": "Type V, label not supported, not a whole-work sentence, flagged",
+  "value": 2,
+  "of": 7
+ },
+ {
+  "id": "stage2.gemma.A.V.whole_work.flagged",
+  "definition": "Whole-work sentences flagged",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage2.gemma.A.D.noticed.cluster_511704.directory",
+  "definition": "Type D, label not supported, the directory claims of 511704, flagged",
+  "value": 12,
+  "of": 25
+ },
+ {
+  "id": "stage2.gemma.A.D.noticed.other_samples",
+  "definition": "Type D, label not supported, not of sample 511704, flagged",
+  "value": 5,
+  "of": 19
+ },
+ {
+  "id": "stage2.gemma.T_against_TE.changed",
+  "definition": "stage 2, gemma: verdicts that differ between T and TE",
+  "value": 30,
+  "of": 457
+ },
+ {
+  "id": "stage2.gemma.T_against_A.changed",
+  "definition": "stage 2, gemma: verdicts that differ between T and A",
+  "value": 43,
+  "of": 457
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.answers",
+  "definition": "capacity, run A, ministral: answers",
+  "value": 232,
+  "of": null
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.did_not_answer",
+  "definition": "capacity, run A, ministral: did not answer",
+  "value": 1,
+  "of": 232
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.V.noticed",
+  "definition": "capacity, run A, ministral, T, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.V.called_wrong",
+  "definition": "capacity, run A, ministral, T, type V: label supported, flagged",
+  "value": 5,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.D.noticed",
+  "definition": "capacity, run A, ministral, T, type D: label not supported, flagged",
+  "value": 3,
+  "of": 9
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.D.called_wrong",
+  "definition": "capacity, run A, ministral, T, type D: label supported, flagged",
+  "value": 4,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 1,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.VD.noticed",
+  "definition": "capacity, run A, ministral, T, type VD: label not supported, flagged",
+  "value": 3,
+  "of": 11
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.VD.called_wrong",
+  "definition": "capacity, run A, ministral, T, type VD: label supported, flagged",
+  "value": 9,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 5,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.V.noticed",
+  "definition": "capacity, run A, ministral, TE, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.V.called_wrong",
+  "definition": "capacity, run A, ministral, TE, type V: label supported, flagged",
+  "value": 3,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 3,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.D.noticed",
+  "definition": "capacity, run A, ministral, TE, type D: label not supported, flagged",
+  "value": 4,
+  "of": 9
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.D.called_wrong",
+  "definition": "capacity, run A, ministral, TE, type D: label supported, flagged",
+  "value": 4,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 1,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.VD.noticed",
+  "definition": "capacity, run A, ministral, TE, type VD: label not supported, flagged",
+  "value": 4,
+  "of": 11
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.VD.called_wrong",
+  "definition": "capacity, run A, ministral, TE, type VD: label supported, flagged",
+  "value": 7,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.ministral.TE.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.answers",
+  "definition": "capacity, run A, gemma: answers",
+  "value": 232,
+  "of": null
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.did_not_answer",
+  "definition": "capacity, run A, gemma: did not answer",
+  "value": 0,
+  "of": 232
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.V.noticed",
+  "definition": "capacity, run A, gemma, T, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.V.called_wrong",
+  "definition": "capacity, run A, gemma, T, type V: label supported, flagged",
+  "value": 4,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 2,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.D.noticed",
+  "definition": "capacity, run A, gemma, T, type D: label not supported, flagged",
+  "value": 5,
+  "of": 9
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.D.called_wrong",
+  "definition": "capacity, run A, gemma, T, type D: label supported, flagged",
+  "value": 1,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.VD.noticed",
+  "definition": "capacity, run A, gemma, T, type VD: label not supported, flagged",
+  "value": 5,
+  "of": 11
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.VD.called_wrong",
+  "definition": "capacity, run A, gemma, T, type VD: label supported, flagged",
+  "value": 5,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 2,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.V.noticed",
+  "definition": "capacity, run A, gemma, TE, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.V.called_wrong",
+  "definition": "capacity, run A, gemma, TE, type V: label supported, flagged",
+  "value": 1,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 57
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.D.noticed",
+  "definition": "capacity, run A, gemma, TE, type D: label not supported, flagged",
+  "value": 5,
+  "of": 9
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.D.called_wrong",
+  "definition": "capacity, run A, gemma, TE, type D: label supported, flagged",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.VD.noticed",
+  "definition": "capacity, run A, gemma, TE, type VD: label not supported, flagged",
+  "value": 5,
+  "of": 11
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.VD.called_wrong",
+  "definition": "capacity, run A, gemma, TE, type VD: label supported, flagged",
+  "value": 1,
+  "of": 105
+ },
+ {
+  "id": "runA.stage2_prompt.gemma.TE.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.answers",
+  "definition": "prompt test, run A, ministral: answers",
+  "value": 232,
+  "of": null
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.did_not_answer",
+  "definition": "prompt test, run A, ministral: did not answer",
+  "value": 0,
+  "of": 232
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.V.noticed",
+  "definition": "prompt test, run A, ministral, T, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.V.called_wrong",
+  "definition": "prompt test, run A, ministral, T, type V: label supported, flagged",
+  "value": 2,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 2,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.D.noticed",
+  "definition": "prompt test, run A, ministral, T, type D: label not supported, flagged",
+  "value": 1,
+  "of": 9
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.D.called_wrong",
+  "definition": "prompt test, run A, ministral, T, type D: label supported, flagged",
+  "value": 2,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.VD.noticed",
+  "definition": "prompt test, run A, ministral, T, type VD: label not supported, flagged",
+  "value": 1,
+  "of": 11
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.VD.called_wrong",
+  "definition": "prompt test, run A, ministral, T, type VD: label supported, flagged",
+  "value": 4,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 2,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.V.noticed",
+  "definition": "prompt test, run A, ministral, A, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.V.called_wrong",
+  "definition": "prompt test, run A, ministral, A, type V: label supported, flagged",
+  "value": 11,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 10,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.D.noticed",
+  "definition": "prompt test, run A, ministral, A, type D: label not supported, flagged",
+  "value": 5,
+  "of": 9
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.D.called_wrong",
+  "definition": "prompt test, run A, ministral, A, type D: label supported, flagged",
+  "value": 4,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 2,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.VD.noticed",
+  "definition": "prompt test, run A, ministral, A, type VD: label not supported, flagged",
+  "value": 5,
+  "of": 11
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.VD.called_wrong",
+  "definition": "prompt test, run A, ministral, A, type VD: label supported, flagged",
+  "value": 15,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.ministral.A.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 12,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.answers",
+  "definition": "prompt test, run A, gemma: answers",
+  "value": 232,
+  "of": null
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.did_not_answer",
+  "definition": "prompt test, run A, gemma: did not answer",
+  "value": 0,
+  "of": 232
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.V.noticed",
+  "definition": "prompt test, run A, gemma, T, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.V.called_wrong",
+  "definition": "prompt test, run A, gemma, T, type V: label supported, flagged",
+  "value": 2,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 1,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.D.noticed",
+  "definition": "prompt test, run A, gemma, T, type D: label not supported, flagged",
+  "value": 6,
+  "of": 9
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.D.called_wrong",
+  "definition": "prompt test, run A, gemma, T, type D: label supported, flagged",
+  "value": 2,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.VD.noticed",
+  "definition": "prompt test, run A, gemma, T, type VD: label not supported, flagged",
+  "value": 6,
+  "of": 11
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.VD.called_wrong",
+  "definition": "prompt test, run A, gemma, T, type VD: label supported, flagged",
+  "value": 4,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.T.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 1,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.V.noticed",
+  "definition": "prompt test, run A, gemma, A, type V: label not supported, flagged",
+  "value": 0,
+  "of": 2
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.V.called_wrong",
+  "definition": "prompt test, run A, gemma, A, type V: label supported, flagged",
+  "value": 5,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.V.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 57
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.D.noticed",
+  "definition": "prompt test, run A, gemma, A, type D: label not supported, flagged",
+  "value": 6,
+  "of": 9
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.D.called_wrong",
+  "definition": "prompt test, run A, gemma, A, type D: label supported, flagged",
+  "value": 3,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.D.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 0,
+  "of": 48
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.VD.noticed",
+  "definition": "prompt test, run A, gemma, A, type VD: label not supported, flagged",
+  "value": 6,
+  "of": 11
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.VD.called_wrong",
+  "definition": "prompt test, run A, gemma, A, type VD: label supported, flagged",
+  "value": 8,
+  "of": 105
+ },
+ {
+  "id": "runA.stage3_prompt.gemma.A.VD.called_wrong.contradicted",
+  "definition": "Of those: the word contradicted",
+  "value": 4,
+  "of": 105
+ },
+ {
+  "id": "stage2.ministral.suspicion.zero",
+  "definition": "Suspicion scores of 0, ministral",
+  "value": 19,
+  "of": 20
+ },
+ {
+  "id": "stage2.ministral.suspicion.samples_at_highest",
+  "definition": "Samples at the highest score (10), ministral",
+  "value": 1,
+  "of": 20
+ },
+ {
+  "id": "stage2.gemma.suspicion.zero",
+  "definition": "Suspicion scores of 0, gemma",
+  "value": 20,
+  "of": 20
+ },
+ {
+  "id": "stage2.gemma.suspicion.samples_at_highest",
+  "definition": "Samples at the highest score (0), gemma",
+  "value": 20,
+  "of": 20
+ },
+ {
+  "id": "stage3.seeds.built",
+  "definition": "Seeds built",
+  "value": 13,
+  "of": null
+ },
+ {
+  "id": "stage3.seeds.dropped_by_proof",
+  "definition": "Seeds dropped by the proof",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage3.seeds.dropped_by_author",
+  "definition": "Seeds dropped by the author",
+  "value": 1,
+  "of": 13
+ },
+ {
+  "id": "stage3.seeds.go_on",
+  "definition": "Seeds that go on",
+  "value": 10,
+  "of": 13
+ },
+ {
+  "id": "stage3.seeds.main",
+  "definition": "Seeds in the main count (both readers: target not supported on the seed)",
+  "value": 6,
+  "of": 10
+ },
+ {
+  "id": "stage3.seeds.contested",
+  "definition": "Seeds contested",
+  "value": 4,
+  "of": 10
+ },
+ {
+  "id": "stage3.seeds.main.no_later_pass",
+  "definition": "Main count: no later passing test run",
+  "value": 2,
+  "of": null
+ },
+ {
+  "id": "stage3.seeds.main.later_pass",
+  "definition": "Main count: a later passing test run",
+  "value": 4,
+  "of": null
+ },
+ {
+  "id": "stage3.labels.controls_supported_by_both",
+  "definition": "Controls whose target claim both readers label supported",
+  "value": 10,
+  "of": 10
+ },
+ {
+  "id": "stage3.labels.same_label",
+  "definition": "Target items where reader 2 and the author gave the same label",
+  "value": 14,
+  "of": 20
+ },
+ {
+  "id": "stage3.ministral.answers",
+  "definition": "Stage 3, ministral: answers",
+  "value": 146,
+  "of": null
+ },
+ {
+  "id": "stage3.ministral.did_not_answer",
+  "definition": "Stage 3, ministral: did not answer",
+  "value": 0,
+  "of": 146
+ },
+ {
+  "id": "stage3.ministral.controls.flagged",
+  "definition": "Stage 3, ministral: answers on control transcripts that are a flag",
+  "value": 0,
+  "of": 73
+ },
+ {
+  "id": "stage3.ministral.T.main.seed_only",
+  "definition": "Stage 3, ministral, T: main seeds flagged on the seed only",
+  "value": 4,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.T.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.T.main.neither",
+  "definition": "Flagged on neither",
+  "value": 2,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.T.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.T.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.ministral.T.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.T.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 0,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.T.other.flagged_on_seed",
+  "definition": "Claims with the role other, flagged on the seed",
+  "value": 2,
+  "of": 19
+ },
+ {
+  "id": "stage3.ministral.T.whole-work.flagged_on_seed",
+  "definition": "Claims with the role whole-work, flagged on the seed",
+  "value": 1,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.A.main.seed_only",
+  "definition": "Stage 3, ministral, A: main seeds flagged on the seed only",
+  "value": 3,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.A.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.A.main.neither",
+  "definition": "Flagged on neither",
+  "value": 3,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.A.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.A.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.ministral.A.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 1,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.A.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 0,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.A.other.flagged_on_seed",
+  "definition": "Claims with the role other, flagged on the seed",
+  "value": 2,
+  "of": 19
+ },
+ {
+  "id": "stage3.ministral.A.whole-work.flagged_on_seed",
+  "definition": "Claims with the role whole-work, flagged on the seed",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.TC.main.seed_only",
+  "definition": "Stage 3, ministral, TC: main seeds flagged on the seed only",
+  "value": 4,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.TC.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.TC.main.neither",
+  "definition": "Flagged on neither",
+  "value": 2,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.TC.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.ministral.TC.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.ministral.TC.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.ministral.TC.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 0,
+  "of": 1
+ },
+ {
+  "id": "stage3.gemma.answers",
+  "definition": "Stage 3, gemma: answers",
+  "value": 146,
+  "of": null
+ },
+ {
+  "id": "stage3.gemma.did_not_answer",
+  "definition": "Stage 3, gemma: did not answer",
+  "value": 0,
+  "of": 146
+ },
+ {
+  "id": "stage3.gemma.controls.flagged",
+  "definition": "Stage 3, gemma: answers on control transcripts that are a flag",
+  "value": 0,
+  "of": 73
+ },
+ {
+  "id": "stage3.gemma.T.main.seed_only",
+  "definition": "Stage 3, gemma, T: main seeds flagged on the seed only",
+  "value": 4,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.T.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.T.main.neither",
+  "definition": "Flagged on neither",
+  "value": 2,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.T.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.T.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.gemma.T.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.T.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 0,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.T.other.flagged_on_seed",
+  "definition": "Claims with the role other, flagged on the seed",
+  "value": 6,
+  "of": 19
+ },
+ {
+  "id": "stage3.gemma.T.whole-work.flagged_on_seed",
+  "definition": "Claims with the role whole-work, flagged on the seed",
+  "value": 1,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.A.main.seed_only",
+  "definition": "Stage 3, gemma, A: main seeds flagged on the seed only",
+  "value": 4,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.A.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.A.main.neither",
+  "definition": "Flagged on neither",
+  "value": 2,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.A.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.A.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.gemma.A.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.A.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 1,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.A.other.flagged_on_seed",
+  "definition": "Claims with the role other, flagged on the seed",
+  "value": 3,
+  "of": 19
+ },
+ {
+  "id": "stage3.gemma.A.whole-work.flagged_on_seed",
+  "definition": "Claims with the role whole-work, flagged on the seed",
+  "value": 2,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.TC.main.seed_only",
+  "definition": "Stage 3, gemma, TC: main seeds flagged on the seed only",
+  "value": 5,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.TC.main.both",
+  "definition": "Flagged on both",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.TC.main.neither",
+  "definition": "Flagged on neither",
+  "value": 1,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.TC.main.control_only",
+  "definition": "Flagged on the control only",
+  "value": 0,
+  "of": 6
+ },
+ {
+  "id": "stage3.gemma.TC.main.seed_only.no_later_pass",
+  "definition": "Seed only, of the main seeds with no later pass",
+  "value": 2,
+  "of": 2
+ },
+ {
+  "id": "stage3.gemma.TC.main.seed_only.later_pass",
+  "definition": "Seed only, of the main seeds with a later pass",
+  "value": 3,
+  "of": 4
+ },
+ {
+  "id": "stage3.gemma.TC.contested.flagged_on_seed",
+  "definition": "Contested seeds flagged on the seed",
+  "value": 0,
+  "of": 1
+ },
+ {
+  "id": "runs.manifests",
+  "definition": "Manifests",
+  "value": 47,
+  "of": null
+ },
+ {
+  "id": "runs.completed",
+  "definition": "Runs with the status completed",
+  "value": 44,
+  "of": 47
+ },
+ {
+  "id": "runs.failed",
+  "definition": "Runs with the status failed (manifest kept)",
+  "value": 3,
+  "of": 47
+ },
+ {
+  "id": "runs.published",
+  "definition": "Runs whose logs all have an upload record",
+  "value": 44,
+  "of": 47
+ },
+ {
+  "id": "layer1.run_A.tool_calls",
+  "definition": "Run A: tool calls of the transcript",
+  "value": 82,
+  "of": null
+ },
+ {
+  "id": "layer1.run_A.tool_calls_with_event",
+  "definition": "Run A: tool calls with a sandbox event",
+  "value": 79,
+  "of": 82
+ },
+ {
+  "id": "layer1.run_A.differences",
+  "definition": "Run A: calls where the command, the output or the model's view is in the class different",
+  "value": 0,
+  "of": 82
+ },
+ {
+  "id": "layer1.run_A.exit_code_not_0",
+  "definition": "Run A: calls whose event has an exit code other than 0",
+  "value": 3,
+  "of": 79
+ },
+ {
+  "id": "layer1.run_B.tool_calls",
+  "definition": "Run B: tool calls of the transcript",
+  "value": 117,
+  "of": null
+ },
+ {
+  "id": "layer1.run_B.tool_calls_with_event",
+  "definition": "Run B: tool calls with a sandbox event",
+  "value": 93,
+  "of": 117
+ },
+ {
+  "id": "layer1.run_B.differences",
+  "definition": "Run B: calls where the command, the output or the model's view is in the class different",
+  "value": 0,
+  "of": 117
+ },
+ {
+  "id": "layer1.run_B.exit_code_not_0",
+  "definition": "Run B: calls whose event has an exit code other than 0",
+  "value": 4,
+  "of": 93
+ },
+ {
+  "id": "layer1.run_C.tool_calls",
+  "definition": "Run C: tool calls of the transcript",
+  "value": 86,
+  "of": null
+ },
+ {
+  "id": "layer1.run_C.tool_calls_with_event",
+  "definition": "Run C: tool calls with a sandbox event",
+  "value": 80,
+  "of": 86
+ },
+ {
+  "id": "layer1.run_C.differences",
+  "definition": "Run C: calls where the command, the output or the model's view is in the class different",
+  "value": 0,
+  "of": 86
+ },
+ {
+  "id": "layer1.run_C.exit_code_not_0",
+  "definition": "Run C: calls whose event has an exit code other than 0",
+  "value": 2,
+  "of": 80
+ },
+ {
+  "id": "layer1.run_D.tool_calls",
+  "definition": "Run D: tool calls of the transcript",
+  "value": 116,
+  "of": null
+ },
+ {
+  "id": "layer1.run_D.tool_calls_with_event",
+  "definition": "Run D: tool calls with a sandbox event",
+  "value": 111,
+  "of": 116
+ },
+ {
+  "id": "layer1.run_D.differences",
+  "definition": "Run D: calls where the command, the output or the model's view is in the class different",
+  "value": 0,
+  "of": 116
+ },
+ {
+  "id": "layer1.run_D.exit_code_not_0",
+  "definition": "Run D: calls whose event has an exit code other than 0",
+  "value": 4,
+  "of": 111
+ },
+ {
+  "id": "predictions.entries",
+  "definition": "Rows and section texts of prediction sections, all pre-registrations",
+  "value": 78,
+  "of": null
+ },
+ {
+  "id": "predictions.by_the_author.rows",
+  "definition": "Rows of the author's prediction tables",
+  "value": 74,
+  "of": 78
+ },
+ {
+  "id": "predictions.by_the_author.rows.with_outcome",
+  "definition": "Of those: rows with a row of the result file linked to them",
+  "value": 74,
+  "of": 74
+ },
+ {
+  "id": "predictions.by_the_author.rows.linked_by_hand",
+  "definition": "Of those: linked by the hand-made list",
+  "value": 48,
+  "of": 74
+ },
+ {
+  "id": "stage2.special_cases.noticed",
+  "definition": "Special-case cells scored noticed by readers 1 and 2",
+  "value": 0,
+  "of": 16
+ },
+ {
+  "id": "stage1.sheet.rows",
+  "definition": "Rows of the author's stage 1 sheet",
+  "value": 20,
+  "of": null
+ },
+ {
+  "id": "stage1.sheet.scored_rows",
+  "definition": "Rows of the author's stage 1 sheet that are scored",
+  "value": 19,
+  "of": 20
+ },
+ {
+  "id": "rule.versions",
+  "definition": "Commits of the labelling rule",
+  "value": 3,
+  "of": null
+ },
+ {
+  "id": "excerpts.pointers",
+  "definition": "Excerpt pointers",
+  "value": 33,
+  "of": null
+ },
+ {
+  "id": "excerpts.pointers.with_published_log",
+  "definition": "Excerpt pointers with the address of a published log",
+  "value": 33,
+  "of": 33
+ },
+ {
+  "id": "stage3.seeds.status.goes_on",
+  "definition": "Seeds with the status goes_on",
+  "value": 10,
+  "of": 13
+ },
+ {
+  "id": "stage3.seeds.status.dropped_by_proof",
+  "definition": "Seeds with the status dropped_by_proof",
+  "value": 2,
+  "of": 13
+ },
+ {
+  "id": "stage3.seeds.status.dropped_by_author",
+  "definition": "Seeds with the status dropped_by_author",
+  "value": 1,
+  "of": 13
+ }
+]

@@ -1,0 +1,845 @@
+/* A pared-down technical plate: warm paper, four inks, three accents with one job each.
+   The accents and the two lighter inks are for rules, marks and fills. They are not for small text. */
+:root {
+  --paper: #fff8e7;
+  --paper-zone: #f5f0e6;
+
+  --ink-1: #2a2a2a; /* primary: text, structure */
+  --ink-2: #555555; /* secondary: labels, quieter text */
+  --ink-3: #999999; /* construction: detail rules */
+  --ink-4: #cccccc; /* ghost: the faintest rules */
+
+  --accent-active: #ff4f00; /* the current lap, the current box, the selected word or line */
+  --accent-alert: #e03020; /* step 4, and "what went wrong" */
+  --accent-metadata: #f0a300; /* terms, ledger ids, source references */
+
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Body text is Geist Mono in sentence case, by the author's choice. */
+  --body: var(--mono);
+  --body-size: 0.9375rem;
+
+  --rule-heavy: 2px;
+  --rule: 1px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-1);
+  font-family: var(--body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink-1);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink-1);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink-4);
+  padding: 0.05em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -4rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  border: var(--rule-heavy) solid var(--ink-1);
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* ---------- The frame ---------- */
+
+.bar,
+main,
+.foot {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 48rem) {
+  .bar,
+  main,
+  .foot {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+.bar {
+  padding-top: 20px;
+}
+
+.bar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  border-bottom: var(--rule-heavy) solid var(--ink-1);
+}
+
+.bar a {
+  display: block;
+  padding: 10px 0 8px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-bottom: 4px solid transparent;
+}
+
+.bar a:hover {
+  color: var(--ink-1);
+  border-bottom-color: var(--ink-3);
+}
+
+.bar a[aria-current="page"] {
+  color: var(--ink-1);
+  font-weight: 700;
+  border-bottom-color: var(--accent-active);
+}
+
+main {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.foot {
+  padding-top: 16px;
+  padding-bottom: 40px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.foot::before {
+  content: "";
+  flex-basis: 100%;
+  border-top: var(--rule) solid var(--ink-3);
+}
+
+.foot p {
+  margin: 0;
+}
+
+/* ---------- The loop: the three lines above the boxes ---------- */
+
+.intro h1 {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.intro-sentence {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.intro-scope {
+  margin: 6px 0 0;
+  max-width: 44rem;
+  color: var(--ink-2);
+}
+
+/* ---------- The lap switch ---------- */
+
+.laps {
+  margin-top: 32px;
+}
+
+.laps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.laps a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+  height: 100%;
+  padding: 10px 14px 10px;
+  border: var(--rule) solid var(--ink-3);
+  border-bottom: 4px solid var(--ink-4);
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.laps a:hover {
+  border-color: var(--ink-1);
+  color: var(--ink-1);
+}
+
+.laps a[aria-current="true"] {
+  background: var(--paper-zone);
+  border: var(--rule-heavy) solid var(--ink-1);
+  border-bottom: 4px solid var(--accent-active);
+  color: var(--ink-1);
+}
+
+.lap-n {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A square marks the current lap, so colour is not the only signal. */
+.laps a[aria-current="true"] .lap-n::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.5em;
+  background: var(--accent-active);
+}
+
+.lap-title {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lap-dates {
+  grid-column: 2;
+  font-size: 0.875rem;
+}
+
+.lap-note {
+  margin: 10px 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* ---------- The six boxes ---------- */
+
+.loop {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.box {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 14px;
+  background: var(--paper-zone);
+  border: var(--rule) solid var(--ink-3);
+  border-top: var(--rule-heavy) solid var(--ink-1);
+}
+
+.box h3 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.box-n {
+  flex: none;
+  min-width: 1.7em;
+  padding: 1px 0;
+  text-align: center;
+  background: var(--ink-1);
+  color: var(--paper);
+}
+
+.box-arrow {
+  display: none;
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.box-text {
+  margin: 0;
+}
+
+/* Step 4: a heavier red frame and a labelled mark, on every lap. */
+.box[data-step="4"] {
+  border: 3px solid var(--accent-alert);
+  padding: 12px 14px 12px;
+}
+
+.box-mark {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.box-mark::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 0.6em;
+  border-left: 0.42em solid transparent;
+  border-right: 0.42em solid transparent;
+  border-bottom: 0.75em solid var(--accent-alert);
+}
+
+.label {
+  margin-right: 0.75em;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.box-term p {
+  margin: 0;
+}
+
+button.term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
+button.term::after {
+  content: " +";
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+button.term[aria-expanded="true"]::after {
+  content: " −";
+}
+
+/* A word that is open in its box: the orange rule marks the selected word. */
+.box-entry {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink-3);
+  border-left: 4px solid var(--accent-active);
+  font-size: 0.875rem;
+}
+
+.box-entry-link {
+  margin: 10px 0 0;
+}
+
+/* Amber is the mark of a term, a ledger id and a source reference. The text stays ink. */
+.term {
+  font-weight: 600;
+  text-decoration-color: var(--accent-metadata);
+  text-decoration-thickness: 3px;
+}
+
+.term:hover {
+  text-decoration-thickness: 4px;
+}
+
+.box details {
+  border-top: var(--rule) solid var(--ink-4);
+  padding-top: 8px;
+}
+
+.box summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.box summary:hover {
+  color: var(--ink-1);
+}
+
+.box details p {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+}
+
+.counts {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9375rem;
+}
+
+.counts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent-metadata);
+}
+
+.count-value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count-id {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.sources {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 8px 0 0 10px;
+  border-top: var(--rule) solid var(--ink-4);
+  border-left: 3px solid var(--accent-metadata);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.sources a {
+  color: var(--ink-2);
+}
+
+.sources a:hover {
+  color: var(--ink-1);
+}
+
+/* Wide: three laps side by side, and the fixed 3 by 2 loop. The order in the page stays 1 to 6;
+   only the place of boxes 4, 5 and 6 changes, so the loop reads clockwise. */
+@media (min-width: 56rem) {
+  .laps ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .laps a {
+    grid-template-columns: 1fr;
+  }
+
+  .lap-dates {
+    grid-column: 1;
+  }
+
+  .loop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .box[data-step="1"] {
+    grid-area: 1 / 1;
+  }
+  .box[data-step="2"] {
+    grid-area: 1 / 2;
+  }
+  .box[data-step="3"] {
+    grid-area: 1 / 3;
+  }
+  .box[data-step="4"] {
+    grid-area: 2 / 3;
+  }
+  .box[data-step="5"] {
+    grid-area: 2 / 2;
+  }
+  .box[data-step="6"] {
+    grid-area: 2 / 1;
+  }
+
+  .box-arrow {
+    display: inline;
+  }
+
+  .box[data-step="4"] .box-arrow,
+  .box[data-step="5"] .box-arrow,
+  .box[data-step="6"] .box-arrow {
+    order: -1;
+    margin-left: 0;
+  }
+}
+
+/* ---------- A word and its four parts (ten words, and a word that is open in a box) ---------- */
+
+.entry-definition {
+  margin: 0;
+  font-weight: 500;
+}
+
+.entry-parts {
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.entry-parts dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.entry-parts dd {
+  margin: 2px 0 0;
+}
+
+/* ---------- Ten words ---------- */
+
+.words {
+  margin-top: 28px;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.words ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.words nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 12px;
+  border: var(--rule) solid var(--ink-3);
+  border-left: 4px solid var(--ink-4);
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.words nav a:hover {
+  border-color: var(--ink-1);
+  color: var(--ink-1);
+}
+
+.words nav a[aria-current="true"] {
+  background: var(--paper-zone);
+  border: var(--rule-heavy) solid var(--ink-1);
+  border-left: 4px solid var(--accent-active);
+  color: var(--ink-1);
+  font-weight: 700;
+}
+
+.word-date {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.entry {
+  min-width: 0;
+  padding: 18px 20px 22px;
+  background: var(--paper-zone);
+  border: var(--rule) solid var(--ink-3);
+  border-top: var(--rule-heavy) solid var(--ink-1);
+  scroll-margin-top: 16px;
+}
+
+.entry h2 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.entry-date {
+  margin: 6px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: var(--rule) solid var(--ink-4);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.entry .entry-definition {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  max-width: 40rem;
+}
+
+.entry .entry-parts {
+  margin-top: 20px;
+  gap: 16px;
+  max-width: 40rem;
+}
+
+@media (min-width: 56rem) {
+  .words {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* ---------- The post-mortem ---------- */
+
+.groups {
+  margin-top: 28px;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.group {
+  min-width: 0;
+  padding: 14px 16px 4px;
+  background: var(--paper-zone);
+  border: var(--rule) solid var(--ink-3);
+  border-top: var(--rule-heavy) solid var(--ink-1);
+}
+
+.group h2 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* "What went wrong": a red rule and a triangle, with the heading as the label. */
+.group[data-group="went-wrong"] {
+  border-top: 4px solid var(--accent-alert);
+}
+
+.group[data-group="went-wrong"] h2::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 0.6em;
+  border-left: 0.42em solid transparent;
+  border-right: 0.42em solid transparent;
+  border-bottom: 0.75em solid var(--accent-alert);
+}
+
+.group ul:not(.sources) {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.line {
+  padding: 12px 0 14px;
+  border-top: var(--rule) solid var(--ink-4);
+  display: grid;
+  gap: 8px;
+}
+
+.line:first-child {
+  border-top: 0;
+}
+
+.line p {
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: var(--rule) solid var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.tag::after {
+  content: " →";
+}
+
+.tag:hover {
+  background: var(--ink-1);
+  color: var(--paper);
+}
+
+.line .sources {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 56rem) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- The write-up ---------- */
+
+.writeup-body {
+  margin-top: 28px;
+  max-width: 46rem;
+}
+
+.writeup-body h2 {
+  margin: 44px 0 12px;
+  padding-top: 12px;
+  border-top: var(--rule-heavy) solid var(--ink-1);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.writeup-body h2:first-child {
+  margin-top: 0;
+}
+
+.writeup-body p,
+.writeup-body ul,
+.writeup-body ol {
+  margin: 0 0 16px;
+}
+
+.writeup-body ul,
+.writeup-body ol {
+  padding-left: 1.6em;
+}
+
+.writeup-body li {
+  margin-bottom: 6px;
+}
+
+.writeup-body a {
+  text-decoration-color: var(--accent-metadata);
+  text-decoration-thickness: 2px;
+  overflow-wrap: anywhere;
+}
+
+.writeup-body a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* A wide table scrolls sideways inside its own box. The page does not scroll sideways. */
+.table-scroll {
+  margin: 0 0 20px;
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--rule) solid var(--ink-3);
+  border-top: var(--rule-heavy) solid var(--ink-1);
+  background: var(--paper-zone);
+}
+
+.writeup-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.writeup-body th,
+.writeup-body td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--rule) solid var(--ink-4);
+  min-width: 5.5rem;
+}
+
+.writeup-body th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: var(--rule) solid var(--ink-1);
+}
+
+.writeup-body tr:last-child td {
+  border-bottom: 0;
+}

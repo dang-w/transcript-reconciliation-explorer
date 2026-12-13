@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/dang-w/transcript-reconciliation",
+  "tag": "ledger-v2",
+  "commit": "0be70908335114183a62e36870dbe2f595b1d323",
+  "path": "ledger/v2/ledger.json",
+  "schema": 2,
+  "sha256": "950f84753433d18d10b13fb6e0a7f30cbcb5ca55e387d4f55231eed36f74399f",
+  "files": {
+    "vendor/ledger/ledger.json": "950f84753433d18d10b13fb6e0a7f30cbcb5ca55e387d4f55231eed36f74399f",
+    "vendor/ledger/counts.json": "d4c350e0410edcd25856c25e4e48848ff7fec859857cdf7a20fabbcbfe18869e",
+    "vendor/ledger/schema-v2.json": "52f8303394e7bf9a2d2e519867566efa1df73389c3f94bc34a297174f87575ca"
+  },
+  "sourcesCommit": "717910cdc61f241b59759a23412a406ce5e53bfb"
+}
