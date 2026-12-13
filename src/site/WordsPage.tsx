@@ -1,4 +1,4 @@
-// Page 3, ten words: the list in order with the dates, and the entry of the selected word.
+// Page 3, the definitions: four base words from the write-up, then the list in order with the dates, and the entry of the selected word.
 // The address of a word is its anchor: "words/#pre-registration".
 import { useEffect, useRef, useState } from "react";
 import type { SiteData } from "../../lib/content";
@@ -24,6 +24,18 @@ export function WordsPage({ data }: { data: SiteData }) {
   return (
     <>
       <Intro title={data.page.words.title} sentence={data.page.words.sentence} />
+      <section className="base-words" aria-labelledby="base-words">
+        <h2 id="base-words">{data.page.words.baseTitle}</h2>
+        <dl>
+          {data.page.words.base.map((b) => (
+            <div key={b.word}>
+              <dt>{b.word}</dt>
+              <dd>{b.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <h2 className="words-heading">{data.page.words.termsTitle}</h2>
       <div className="words">
         <nav aria-label="Words">
           <ol>

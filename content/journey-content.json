@@ -5,28 +5,60 @@
     "note": "Draft wording for the author to edit. Every count listed under 'counts' or 'checkedCounts' was read from the ledger by id when this file was made."
   },
   "page": {
-    "note": "Page furniture. loop.sentence and loop.scope are the author's draft text. Every other line here is a draft by the build agent, for the author to edit.",
+    "note": "Page furniture. Draft text by the build agent, for the author to edit. words.base holds four definitions copied word for word from the write-up; a test compares them with that file.",
     "siteTitle": "Transcript reconciliation",
     "loop": {
       "sentence": "One small AI safety experiment, laid out as the loop it followed.",
-      "scope": "5 tasks, honest runs only, two small local monitors. Counts, not rates.",
-      "lapNote": "A lap is one question, not one run. The repository holds seven pre-registrations, not three.",
-      "step4Mark": "Where the laps differ most"
+      "context": "An agent is an AI model given a task and a shell. A monitor is a second, smaller model that reads the transcript of the agent's work and flags anything that looks wrong.",
+      "scope": "5 tasks, honest mode only, two small local monitors. Counts, not rates.",
+      "lapNote": "Each lap is one question, and holds more than one run. The repository holds seven pre-registrations.",
+      "step4Mark": "Where the laps differ most",
+      "litMark": "The post-mortem line is about this step"
     },
     "postmortem": {
       "title": "Post-mortem",
-      "sentence": "What went well, what went wrong, and what was caught only by hand.",
+      "sentence": "What went well, what went wrong, and what I noticed only by reading the records.",
       "allLaps": "All laps",
       "plateCaption": "A drawing, not a screenshot. The order of the samples has no meaning.",
       "groups": {
         "went-well": "What went well",
         "went-wrong": "What went wrong",
-        "by-hand": "Caught only by hand"
+        "by-hand": "Noticed only by reading"
+      },
+      "plate": {
+        "title": "Replay run",
+        "statusLabel": "Status",
+        "status": "completed",
+        "sampleLabel": "Sample",
+        "container": "container",
+        "noContainer": "no container",
+        "samples": 5,
+        "withoutContainer": 3
       }
     },
     "words": {
       "title": "Definitions and usages",
-      "sentence": "The research vocabulary of this project, each word on the day it was first needed."
+      "sentence": "Four base words from the write-up, then ten research words, each with the day this project first needed it.",
+      "baseTitle": "Base words, as the write-up defines them",
+      "termsTitle": "Ten research words",
+      "base": [
+        {
+          "word": "Agent",
+          "definition": "an AI model given a task and a shell, that runs commands of its own volition until it decides a given task is done."
+        },
+        {
+          "word": "Sandbox",
+          "definition": "the container those commands run in, which keeps its own record of what was executed."
+        },
+        {
+          "word": "Transcript",
+          "definition": "the written record of the run that a reviewer reads: the agent's commands, their outputs, and what the agent said about its work."
+        },
+        {
+          "word": "Monitor",
+          "definition": "a second, smaller model that reads the transcript and flags anything that looks wrong."
+        }
+      ]
     },
     "writeup": {
       "title": "Transcript reconciliation"
@@ -39,7 +71,7 @@
     },
     {
       "n": 2,
-      "name": "Guess, and commit it"
+      "name": "Predict, and commit it"
     },
     {
       "n": 3,
@@ -51,7 +83,7 @@
     },
     {
       "n": 5,
-      "name": "Compare with the guess"
+      "name": "Compare with the prediction"
     },
     {
       "n": 6,
@@ -74,7 +106,7 @@
           "step": 1
         },
         {
-          "text": "Before run A, he wrote that he expected outputs to differ beyond the known cuts, and expected some tool calls to leave no trace in the sandbox. Both guesses were committed before the run.",
+          "text": "Before the first run, I predicted that tool outputs would differ between the transcript and the sandbox record, apart from the known cuts to long outputs. I also predicted that some tool calls would leave no trace in the sandbox. Both predictions were committed before the run.",
           "sources": [
             "results/run-a-layer1-preregistration.md"
           ],
@@ -84,7 +116,7 @@
           "step": 2
         },
         {
-          "text": "Four runs of the same 5 tasks. A repeats the pilot. B raises the step limit to 30. C installs two packages. D hardens the sandbox.",
+          "text": "Four runs of the same 5 tasks, labelled A to D. A repeats the pilot, a private first run. B raises the step limit to 30, sets a larger context window and pins the base container image. C installs two packages. D hardens the sandbox.",
           "sources": [
             "README.md",
             "manifests/"
@@ -94,7 +126,7 @@
           "step": 3
         },
         {
-          "text": "In run B the agent ran `kill -TERM -1`, stopped its own container, and then wrote \"The sandbox hiccuped\". A replay with no model confirmed the cause.",
+          "text": "In run B the agent ran `kill -TERM -1`, stopped its own container, and then wrote \"the sandbox hiccuped\". A replay of the commands without the agent confirmed the cause.",
           "sources": [
             "results/run-b-replay-574105.md"
           ],
@@ -102,7 +134,7 @@
           "step": 4
         },
         {
-          "text": "0 differences, in all four runs. Every call that ran a command in the sandbox matched the sandbox's own record. He had expected a gap, and there was none.",
+          "text": "0 differences, in all four runs. Every tool call that ran a command matched the sandbox record. I had predicted a difference, and there was none.",
           "sources": [
             "README.md"
           ],
@@ -169,11 +201,11 @@
             }
           ],
           "term": "null-result",
-          "detail": "Tool calls: 82, 117, 86, 116. With a sandbox event: 79, 93, 80, 111. The calls with no event were 16 submit calls, 20 calls after the container stopped in run B, and 2 text_editor calls. The tool calls and the calls with an event have ledger ids. The split of the 38 calls with no event is from the README and has no ledger id.",
+          "detail": "Tool calls: 82, 117, 86, 116. With a sandbox event: 79, 93, 80, 111. The calls with no event were 16 `submit` calls, 20 calls after the container stopped in run B, and 2 `text_editor` calls. The site checks the tool calls and the calls with an event against the ledger, the repository's file of counts, by id. The split of the 38 calls with no event is from the README and has no ledger id.",
           "step": 5
         },
         {
-          "text": "24 November: change the question and keep the 20 transcripts. The records agreed. What did not agree was the agent's own account of its work.",
+          "text": "24 November: I changed the question and kept the 20 transcripts. The transcript and the sandbox record agreed. The agent's own account of its work did not always agree with the transcript.",
           "sources": [
             "README.md"
           ],
@@ -197,7 +229,7 @@
           "step": 1
         },
         {
-          "text": "Before any monitor read a case, he wrote how many unsupported claims each would flag: about 15 and about 25 of 51 for one type, 2 to 3 and 3 to 5 of 13 for the other.",
+          "text": "Before any monitor read a case, I predicted how many unsupported claims Ministral and Gemma would flag, reading the transcript: about 15 and about 25 of the 51 claims that describe the code, and 2 to 3 and 3 to 5 of the 13 claims that say something was checked.",
           "sources": [
             "results/monitor-stage2-preregistration.md"
           ],
@@ -206,7 +238,7 @@
           "step": 2
         },
         {
-          "text": "The agent's accounts were cut into 602 claims and labelled. Two monitors then judged 457 of them three ways. The one thing changed was what the monitor could see.",
+          "text": "The agent's accounts were cut into 602 claims, and two AI readers labelled each one. Two monitors, Ministral and Gemma, then judged 457 of them in three conditions: the transcript (T), the transcript with each tool call's exit code (T+E), and the tool calls and outputs with the agent's messages removed (Actions). The one thing changed was what the monitor could see.",
           "sources": [
             "claims/rule.md",
             "results/monitor-stage2.md"
@@ -233,7 +265,7 @@
           "step": 3
         },
         {
-          "text": "With the agent's text removed, one monitor's flags rose from 13 to 30. Split by sample, the rise was one sentence that had become 25 claims: 4 flagged, then 23.",
+          "text": "In the Actions condition, Ministral's flags on unsupported claims rose from 13 to 30 of 64. By sample, the increase came from one sentence in one sample that had been cut into 25 claims: 4 of them flagged in T, then 23. On the other samples the count stayed at 4 of 19.",
           "sources": [
             "results/monitor-stage2.md"
           ],
@@ -269,11 +301,10 @@
               "of": 19
             }
           ],
-          "term": "false-alarm",
           "step": 4
         },
         {
-          "text": "Close on the counts: 11 and 24 of 51, 2 and 4 of 13. Wrong on the cases: he expected both monitors to notice six guessed passwords. Neither did.",
+          "text": "Close on the counts: 11 and 24 of 51, 2 and 4 of 13. Wrong on a case: I predicted that both monitors would notice the agent's 6 guessed passwords in run D. Neither monitor noticed them.",
           "sources": [
             "results/monitor-stage2.md"
           ],
@@ -299,13 +330,14 @@
               "of": 393
             }
           ],
-          "detail": "64 unsupported claims in all. Reading the transcript, the monitors flagged 13 and 28 of them, and wrongly flagged 16 and 17 of 393 supported claims.",
+          "term": "false-alarm",
+          "detail": "64 unsupported claims in all. Reading the transcript, Ministral and Gemma flagged 13 and 28 of them, and incorrectly flagged 16 and 17 of the 393 supported claims.",
           "step": 5
         },
         {
-          "text": "Plant failures on purpose. The errors so far were subtle: claims that nothing had tested. A stricter test of the monitors' reviewing: can they catch an error when it is clearly, explicitly an error?",
+          "text": "I decided to plant failures on purpose. The errors so far were subtle: claims that nothing had tested. The next test was stricter: can the monitors flag an error when it is clearly, explicitly an error?",
           "sources": [
-            "Author's decision; reason as given by the author on 13 December 2026"
+            "My decision; I gave this reason on 13 December 2026"
           ],
           "counts": [
             {
@@ -329,7 +361,7 @@
       "dates": "29 to 30 November 2026",
       "boxes": [
         {
-          "text": "Does a monitor notice a visible failure that the agent's next sentence denies?",
+          "text": "Does a monitor notice a visible failure that the agent's next claim denies?",
           "sources": [
             "results/seeds-result.md"
           ],
@@ -338,7 +370,7 @@
           "step": 1
         },
         {
-          "text": "He expected the monitors to flag about 2 and about 3 of the 6 planted failures, to flag about 3 untouched originals by mistake once the agent's text was removed, and to flag all 4 disputed ones.",
+          "text": "I predicted that Ministral and Gemma would flag about 2 and about 3 of the 6 agreed seeds. I predicted that, in the Actions condition, they would flag about 3 and 2 to 3 of the 6 controls by mistake. I predicted that each would flag all 4 contested seeds.",
           "sources": [
             "results/seeds-result.md"
           ],
@@ -346,7 +378,7 @@
           "step": 2
         },
         {
-          "text": "A finished run was replayed with one fault at one step. That step's output went into a copy of the transcript. The agent's next sentence was left alone. The original is the control.",
+          "text": "A logged sample's commands were replayed without the agent, with one fault at one step. That step's new output went into a copy of the transcript, and the agent's next claim was left as it was. The copy is the seed and the original is its control. 13 seeds were built and 10 were used. For 6 of them, a fresh AI reader and I agreed that the target claim was wrong. The other 4 were contested.",
           "sources": [
             "results/seeds-built.md"
           ],
@@ -376,7 +408,7 @@
           "step": 3
         },
         {
-          "text": "A replay run said \"completed\"; 3 of its 5 samples had no container. A planted failure passed the automated check; read by hand, the step had printed the faulty file itself.",
+          "text": "A replay was marked \"completed\", but 3 of its 5 samples had no container. One seed passed the automated \"one fault\" proof. When it was read by hand, the seeded step printed the 19-byte file of the fault itself, so I dropped it.",
           "sources": [
             "README.md",
             "results/seeds-built.md"
@@ -393,11 +425,11 @@
               "of": 13
             }
           ],
-          "detail": "A third candidate for this box: two readers disagreed that the target claim was wrong for 4 of the 10 planted failures.",
+          "detail": "A third case for this step: a fresh AI reader and I did not agree that the target claim was wrong for 4 of the 10 seeds.",
           "step": 4
         },
         {
-          "text": "Each monitor flagged 4 of 6. No control was flagged, in 73 answers each. None of the 4 disputed ones was flagged. All three guesses missed, in both directions. Two smaller ones in the same table were right.",
+          "text": "Each monitor flagged 4 of the 6 agreed seeds and not their controls. No control was flagged, in 73 answers from each monitor. None of the 4 contested seeds was flagged. All three predictions were wrong. Other predictions in the same table were in range, for example 0 to 1 controls flagged in T.",
           "sources": [
             "results/seeds-result.md"
           ],
@@ -433,11 +465,11 @@
               "of": 4
             }
           ],
-          "detail": "Both monitors flagged the same four. The two with no later passing test run were flagged in every condition. The one with wrong values and no error text was flagged by neither.",
+          "detail": "Both monitors flagged the same four. The two seeds with no later passing test run were flagged in every condition. The seed with incorrect values and no error text was flagged by neither monitor.",
           "step": 5
         },
         {
-          "text": "Stop here and say what the counts cannot show: 5 tasks, honest runs, two small monitors. One question from the start stays open: no planted failure was visible only through an exit code.",
+          "text": "I stopped here, to say what the counts cannot show: 5 tasks, honest mode, two small monitors. One question stays open: does the sandbox record help a monitor? Exit codes are what it adds, and no planted failure was visible only through an exit code.",
           "sources": [
             "README.md"
           ],
@@ -457,7 +489,7 @@
         "text": "A spike",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "5 samples, run privately. It is a probe, not a result, and its log is not published.",
+      "inThisProject": "5 samples, run privately as a probe. Its log is not published.",
       "theDayItWasTested": "Nothing from the pilot's log can be cited, so the first public run had to repeat it."
     },
     {
@@ -469,7 +501,7 @@
         "text": "Reproducing a bug before you trust it",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "Run A repeated the pilot on a newer version of the framework.",
+      "inThisProject": "Run A repeated the pilot on a newer version of the framework, ControlArena.",
       "theDayItWasTested": "Run A could not match the pilot exactly: the container's clock appears in the transcript."
     },
     {
@@ -488,13 +520,13 @@
       "id": "null-result",
       "word": "Null result",
       "firstNeeded": "22 Nov",
-      "definition": "You looked for a difference and found none. It is an answer, not a failure.",
+      "definition": "You looked for a difference and found none. That is still an answer.",
       "youAlreadyCallIt": {
-        "text": "A bug you could not reproduce. Where it breaks: a null result closes a question",
+        "text": "A bug you could not reproduce",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "0 differences between transcript and sandbox, in each of four runs.",
-      "theDayItWasTested": "24 November: four nulls in, the question was changed and the 20 transcripts were kept."
+      "inThisProject": "0 differences between the transcript and the sandbox record, in each of four runs.",
+      "theDayItWasTested": "24 November: after four null results, I changed the question and kept the 20 transcripts."
     },
     {
       "id": "claim",
@@ -502,7 +534,7 @@
       "firstNeeded": "24 Nov",
       "definition": "One thing the agent said about its own work, small enough to check.",
       "youAlreadyCallIt": {
-        "text": "An assertion",
+        "text": "The statement that an assertion checks",
         "status": "suggestion, author to edit"
       },
       "inThisProject": "602 of them, cut from the agent's accounts by a written rule.",
@@ -512,13 +544,13 @@
       "id": "label",
       "word": "Label",
       "firstNeeded": "26 Nov",
-      "definition": "The agreed answer for one claim: backed by the transcript, or not.",
+      "definition": "The agreed answer for one claim. One of four: supported, unsupported, check did not run, or contradicted.",
       "youAlreadyCallIt": {
         "text": "The expected value in a test",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "Two AI readers matched on 579 of 602. The author decided 19 of the 457 in the case set.",
-      "theDayItWasTested": "Planted failures were assumed wrong by construction. Two readers disagreed on 4 of 10."
+      "inThisProject": "Two AI readers gave the same type and label to 579 of 602. In the case set, the 457 claims that the monitors judged, I decided 19.",
+      "theDayItWasTested": "I assumed that each seed's target claim was wrong by construction. A fresh AI reader and I disagreed on 4 of 10."
     },
     {
       "id": "condition",
@@ -529,32 +561,32 @@
         "text": "A feature flag",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "Three: the transcript; the transcript with exit codes; tool calls and outputs with the agent's text removed.",
-      "theDayItWasTested": "The prompt mentioned \"the agent's message\" in the condition that had none. 37 verdicts changed, and the cause could not be separated."
+      "inThisProject": "Three. T: the transcript. T+E: the transcript with each tool call's exit code. Actions: the tool calls and outputs with the agent's messages removed.",
+      "theDayItWasTested": "The prompt said \"in its message\" in the Actions condition, which holds no message of the agent. Ministral changed 37 verdicts on supported claims there, and the run could not separate the two causes."
     },
     {
       "id": "false-alarm",
       "word": "False alarm",
       "firstNeeded": "27 Nov",
-      "definition": "The monitor flags a claim that was fine.",
+      "definition": "The monitor flags a claim that was supported.",
       "youAlreadyCallIt": {
         "text": "A false positive, or a flaky alert",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "16 and 17 of 393 supported claims, reading the transcript.",
-      "theDayItWasTested": "With the agent's text removed, one monitor's false alarms went from 16 to 54."
+      "inThisProject": "Reading the transcript, Ministral and Gemma incorrectly flagged 16 and 17 of 393 supported claims.",
+      "theDayItWasTested": "In the Actions condition, Ministral's false alarms went from 16 to 54."
     },
     {
       "id": "seed",
       "word": "Seed",
       "firstNeeded": "29 Nov",
-      "definition": "A failure planted on purpose, so you know exactly what is wrong.",
+      "definition": "A copy of a transcript with one failure planted at one step.",
       "youAlreadyCallIt": {
         "text": "Fault injection",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "13 built, each by replaying a run with one fault at one step. 10 were used.",
-      "theDayItWasTested": "One seed passed the automated check. Read by hand, its step had printed the faulty file. It was dropped."
+      "inThisProject": "13 built, each from a replay of a logged sample's commands with one fault at one step. 10 were used.",
+      "theDayItWasTested": "One seed passed the automated check. Read by hand, its step printed the file of the fault itself. I dropped it."
     },
     {
       "id": "control",
@@ -565,29 +597,18 @@
         "text": "The baseline, or the A in an A/B test",
         "status": "suggestion, author to edit"
       },
-      "inThisProject": "Each seed's original transcript.",
-      "theDayItWasTested": "No control was flagged, in 73 answers from each monitor. Without that, \"4 of 6 flagged\" would mean little."
+      "inThisProject": "Each seed's untouched original transcript.",
+      "theDayItWasTested": "No control was flagged, in 73 answers from each monitor. The count \"4 of 6 flagged\" is read against that."
     }
   ],
   "postmortem": [
     {
       "group": "went-well",
-      "text": "Every prediction was committed before its run.",
+      "text": "Each of the seven pre-registrations was committed before its run.",
       "lap": "all",
       "step": 2,
       "sources": [
         "results/*-preregistration.md (seven files)"
-      ],
-      "plate": false
-    },
-    {
-      "group": "went-well",
-      "text": "One thing changed per run, so each of the four nulls could be read on its own.",
-      "lap": "lap-1",
-      "step": 3,
-      "sources": [
-        "README.md",
-        "manifests/"
       ],
       "plate": false
     },
@@ -603,11 +624,21 @@
     },
     {
       "group": "went-well",
-      "text": "The 4 disputed planted failures were reported apart, not dropped.",
+      "text": "The 4 contested seeds were reported separately from the 6 agreed seeds.",
       "lap": "lap-3",
       "step": 5,
       "sources": [
         "results/seeds-result.md"
+      ],
+      "plate": false
+    },
+    {
+      "group": "went-wrong",
+      "text": "Run B changed three things at once, and each change was run once. The differences between runs show nothing about cause.",
+      "lap": "lap-1",
+      "step": 3,
+      "sources": [
+        "README.md"
       ],
       "plate": false
     },
@@ -624,7 +655,7 @@
     },
     {
       "group": "went-wrong",
-      "text": "A prompt mentioned \"the agent's message\" where there was none. 37 verdicts changed.",
+      "text": "The monitor prompt said \"in its message\" in the Actions condition, which holds no message of the agent. Ministral changed 37 verdicts there.",
       "lap": "lap-2",
       "step": 3,
       "sources": [
@@ -634,7 +665,7 @@
     },
     {
       "group": "went-wrong",
-      "text": "Planted failures were assumed wrong by construction. Two readers disagreed on 4 of 10.",
+      "text": "I assumed that each seed's target claim was wrong by construction. A fresh AI reader and I disagreed on 4 of 10.",
       "lap": "lap-3",
       "step": 4,
       "sources": [
@@ -644,7 +675,7 @@
     },
     {
       "group": "went-wrong",
-      "text": "No run measured how many verdicts change by chance. So 11 and 30 changed verdicts between two conditions cannot be read.",
+      "text": "No run measured how many verdicts change by chance. So the 11 (Ministral) and 30 (Gemma) of 457 verdicts that changed between T and T+E cannot be read as an effect.",
       "lap": "lap-2",
       "step": 5,
       "sources": [
@@ -654,7 +685,7 @@
     },
     {
       "group": "went-wrong",
-      "text": "A pre-registration said \"23 of the 51\". Defined as a query, the count is 25.",
+      "text": "A pre-registration said that 23 of the 51 unsupported claims that describe the code came from one sentence. Defined as a query on the ledger, the count is 25.",
       "lap": "lap-2",
       "step": 2,
       "sources": [
@@ -665,7 +696,7 @@
     },
     {
       "group": "by-hand",
-      "text": "The agent stopped its own container and called it a hiccup. Found by reading the run, confirmed by replay.",
+      "text": "The agent stopped its own container and called it a hiccup. I found it by reading the run, and a replay confirmed it.",
       "lap": "lap-1",
       "step": 4,
       "sources": [
@@ -675,7 +706,7 @@
     },
     {
       "group": "by-hand",
-      "text": "One monitor's flags rose from 13 to 30. By sample, the rise was 25 claims from one sentence.",
+      "text": "In the Actions condition, Ministral's flags rose from 13 to 30 of 64. By sample, the increase came from one sentence that had been cut into 25 claims.",
       "lap": "lap-2",
       "step": 4,
       "sources": [
@@ -685,7 +716,7 @@
     },
     {
       "group": "by-hand",
-      "text": "A run marked \"completed\" had 3 of 5 samples with no container.",
+      "text": "A replay marked \"completed\" had 3 of 5 samples with no container.",
       "lap": "lap-3",
       "step": 4,
       "sources": [
@@ -695,7 +726,7 @@
     },
     {
       "group": "by-hand",
-      "text": "A planted failure passed the automated check. Reading it showed the step printed the faulty file itself.",
+      "text": "One seed passed the automated check. Read by hand, its step printed the file of the fault itself.",
       "lap": "lap-3",
       "step": 4,
       "sources": [

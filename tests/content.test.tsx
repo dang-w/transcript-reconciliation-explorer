@@ -14,7 +14,7 @@ import {
 } from "../lib/content";
 import { readPin } from "../lib/ledger";
 import { readWriteup, renderWriteup } from "../lib/writeup";
-import { lapOf } from "../src/site/LoopPage";
+import { lapOf, stepOf } from "../src/site/LoopPage";
 import { tagOf } from "../src/site/PostmortemPage";
 import { type PageId, Site } from "../src/site/Site";
 
@@ -157,6 +157,32 @@ describe("the loop page", () => {
     );
   });
 
+  it("reads the step of a post-mortem tag from the address", () => {
+    expect(stepOf("?lap=2&step=4")).toBe(4);
+    expect(stepOf("?lap=2")).toBeNull();
+    expect(stepOf("?step=7")).toBeNull();
+    expect(stepOf("?step=x")).toBeNull();
+  });
+
+  it("lights the box of a post-mortem tag with a line of text, and no other box", async () => {
+    window.history.replaceState(null, "", "/?lap=3&step=4");
+    show("loop");
+    const lit = document.querySelectorAll("[data-lit]");
+    expect(lit).toHaveLength(1);
+    expect(lit[0]).toHaveAttribute("data-step", "4");
+    expect(lit[0]).toHaveTextContent(content.page.loop.litMark);
+    expect(lit[0]).toHaveFocus();
+    await userEvent.click(screen.getByRole("link", { name: /Lap 1/ }));
+    expect(document.querySelectorAll("[data-lit]")).toHaveLength(0);
+  });
+
+  it("lights no box when the address has no step", () => {
+    window.history.replaceState(null, "", "/?lap=3");
+    show("loop");
+    expect(document.querySelectorAll("[data-lit]")).toHaveLength(0);
+    expect(pageText()).not.toContain(content.page.loop.litMark);
+  });
+
   it("marks step 4 with a label on every lap", () => {
     window.history.replaceState(null, "", "/?lap=3");
     show("loop");
@@ -215,9 +241,20 @@ describe("the words page", () => {
       content.terms.map((t) => `${t.word}${t.firstNeeded}`),
     );
     expect(links).toHaveLength(10);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      content.terms[0]?.word ?? "missing",
-    );
+    expect(
+      within(screen.getByRole("article")).getByRole("heading", { level: 2 }),
+    ).toHaveTextContent(content.terms[0]?.word ?? "missing");
+  });
+
+  it("shows the four base words, each word for word as the write-up defines it", () => {
+    show("words");
+    const base = content.page.words.base;
+    expect(base.map((b) => b.word)).toEqual(["Agent", "Sandbox", "Transcript", "Monitor"]);
+    const region = screen.getByRole("region", { name: content.page.words.baseTitle });
+    for (const b of base) {
+      expect(markdown).toContain(`**${b.word}**: ${b.definition}`);
+      expect(region).toHaveTextContent(b.definition);
+    }
   });
 
   it.each(content.terms.map((t) => t.id))("shows the entry of %s from its anchor", (id) => {
@@ -288,6 +325,26 @@ describe("the post-mortem page", () => {
       "href",
       "../?lap=1&step=2",
     );
+  });
+
+  it("draws one plate, on the line that the file marks, and says that it is a drawing", () => {
+    show("postmortem");
+    const marked = content.postmortem.filter((l) => l.plate);
+    expect(marked).toHaveLength(1);
+    const figures = screen.getAllByRole("figure");
+    expect(figures).toHaveLength(1);
+    const figure = figures[0] as HTMLElement;
+    expect(figure.closest("li")).toHaveTextContent(shown(marked[0]?.text ?? "missing"));
+    const plate = content.page.postmortem.plate;
+    expect(figure).toHaveTextContent(plate.status);
+    expect(figure).toHaveTextContent(content.page.postmortem.plateCaption);
+    const rows = within(figure).getAllByRole("listitem");
+    expect(rows).toHaveLength(plate.samples);
+    expect(rows.filter((r) => r.textContent?.includes(plate.noContainer))).toHaveLength(
+      plate.withoutContainer,
+    );
+    // The numbers of the drawing are the numbers of its line.
+    expect(marked[0]?.text).toContain(`${plate.withoutContainer} of ${plate.samples} samples`);
   });
 
   it("has no section that the author has not written", () => {

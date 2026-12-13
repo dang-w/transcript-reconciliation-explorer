@@ -1,5 +1,5 @@
 // Page 1, the loop: six fixed headings, three laps. A lap changes the six texts only.
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import type { Count, SiteBox, SiteData, Term } from "../../lib/content";
 import { inline, Sources, TermEntry } from "./parts";
 
@@ -7,6 +7,13 @@ import { inline, Sources, TermEntry } from "./parts";
 export function lapOf(search: string, laps: number): number {
   const n = Number(new URLSearchParams(search).get("lap"));
   return Number.isInteger(n) && n >= 1 && n <= laps ? n : 1;
+}
+
+/** The step of an address: "?lap=2&step=4" is step 4. A post-mortem tag gives it. No step is null. */
+export function stepOf(search: string): number | null {
+  const raw = new URLSearchParams(search).get("step");
+  const n = Number(raw);
+  return raw !== null && Number.isInteger(n) && n >= 1 && n <= 6 ? n : null;
 }
 
 function lapHref(n: number): string {
@@ -32,20 +39,37 @@ function Box({
   box,
   name,
   mark,
+  lit,
   term,
   home,
 }: {
   box: SiteBox;
   name: string;
   mark: string | null;
+  /** The line that says a post-mortem tag points here, or null. */
+  lit: string | null;
   term: Term | null;
   home: string;
 }) {
   const [open, setOpen] = useState(false);
+  const section = useRef<HTMLElement>(null);
+  // A box that a post-mortem tag points to comes into view and takes the focus.
+  useEffect(() => {
+    if (lit === null) return;
+    section.current?.scrollIntoView?.({ block: "center" });
+    section.current?.focus({ preventScroll: true });
+  }, [lit]);
   const id = `step-${box.step}`;
   const entryId = `${id}-word`;
   return (
-    <section className="box" data-step={box.step} aria-labelledby={id}>
+    <section
+      className="box"
+      data-step={box.step}
+      data-lit={lit !== null ? "true" : undefined}
+      aria-labelledby={id}
+      tabIndex={lit !== null ? -1 : undefined}
+      ref={section}
+    >
       <h3 id={id}>
         <span className="box-n">{box.step}</span>
         <span className="box-name">{name}</span>
@@ -53,6 +77,7 @@ function Box({
           {ARROWS[box.step]}
         </span>
       </h3>
+      {lit !== null && <p className="box-lit">{lit}</p>}
       {mark !== null && <p className="box-mark">{mark}</p>}
       <p className="box-text">{inline(box.text)}</p>
       {term !== null && (
@@ -102,8 +127,12 @@ function Box({
 
 export function LoopPage({ data, home }: { data: SiteData; home: string }) {
   const [lapNumber, setLapNumber] = useState(() => lapOf(window.location.search, data.laps.length));
+  const [litStep, setLitStep] = useState(() => stepOf(window.location.search));
   useEffect(() => {
-    const onPop = () => setLapNumber(lapOf(window.location.search, data.laps.length));
+    const onPop = () => {
+      setLapNumber(lapOf(window.location.search, data.laps.length));
+      setLitStep(stepOf(window.location.search));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, [data.laps.length]);
@@ -116,6 +145,7 @@ export function LoopPage({ data, home }: { data: SiteData; home: string }) {
     event.preventDefault();
     window.history.pushState(null, "", lapHref(n));
     setLapNumber(n);
+    setLitStep(null);
   };
 
   return (
@@ -123,6 +153,7 @@ export function LoopPage({ data, home }: { data: SiteData; home: string }) {
       <header className="intro">
         <h1>{data.page.siteTitle}</h1>
         <p className="intro-sentence">{data.page.loop.sentence}</p>
+        <p className="intro-context">{data.page.loop.context}</p>
         <p className="intro-scope">{data.page.loop.scope}</p>
       </header>
 
@@ -156,6 +187,7 @@ export function LoopPage({ data, home }: { data: SiteData; home: string }) {
               box={box}
               name={data.steps.find((s) => s.n === box.step)?.name ?? ""}
               mark={box.step === 4 ? data.page.loop.step4Mark : null}
+              lit={box.step === litStep ? data.page.loop.litMark : null}
               term={data.terms.find((t) => t.id === box.term?.id) ?? null}
               home={home}
             />

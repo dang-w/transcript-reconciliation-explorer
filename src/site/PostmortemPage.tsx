@@ -15,6 +15,33 @@ export function tagOf(
   return at === -1 ? { lap: 1, label: allLaps } : { lap: at + 1, label: `Lap ${at + 1}` };
 }
 
+type PlateText = SiteData["page"]["postmortem"]["plate"];
+
+/** The one drawn plate: a run with the status "completed", and its samples. A drawing, not a screenshot. */
+function Plate({ plate, caption }: { plate: PlateText; caption: string }) {
+  const rows = Array.from({ length: plate.samples }, (_, i) => i < plate.withoutContainer);
+  return (
+    <figure className="plate">
+      <div className="plate-sheet">
+        <p className="plate-title">{plate.title}</p>
+        <p className="plate-status">
+          <span className="label">{plate.statusLabel}</span>
+          {plate.status}
+        </p>
+        <ul>
+          {rows.map((without, i) => (
+            <li key={i} data-container={without ? "no" : "yes"}>
+              <span className="plate-sample">{plate.sampleLabel}</span>
+              <span className="plate-state">{without ? plate.noContainer : plate.container}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function PostmortemPage({ data, home }: { data: SiteData; home: string }) {
   const text = data.page.postmortem;
   return (
@@ -32,6 +59,7 @@ export function PostmortemPage({ data, home }: { data: SiteData; home: string })
                   return (
                     <li key={line.text} className="line">
                       <p className="line-text">{inline(line.text)}</p>
+                      {line.plate && <Plate plate={text.plate} caption={text.plateCaption} />}
                       <p className="line-tag">
                         <a className="tag" href={`${home}?lap=${tag.lap}&step=${line.step}`}>
                           {tag.label}, step {line.step}

@@ -56,15 +56,39 @@ export interface PostmortemLine {
 
 export interface PageText {
   siteTitle: string;
-  loop: { sentence: string; scope: string; lapNote: string; step4Mark: string };
+  loop: {
+    sentence: string;
+    context: string;
+    scope: string;
+    lapNote: string;
+    step4Mark: string;
+    litMark: string;
+  };
   postmortem: {
     title: string;
     sentence: string;
     allLaps: string;
     plateCaption: string;
+    plate: {
+      title: string;
+      statusLabel: string;
+      status: string;
+      sampleLabel: string;
+      container: string;
+      noContainer: string;
+      samples: number;
+      withoutContainer: number;
+    };
     groups: Record<Group, string>;
   };
-  words: { title: string; sentence: string };
+  words: {
+    title: string;
+    sentence: string;
+    baseTitle: string;
+    termsTitle: string;
+    /** Definitions copied word for word from the write-up. */
+    base: { word: string; definition: string }[];
+  };
   writeup: { title: string };
 }
 
