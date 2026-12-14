@@ -1,4 +1,5 @@
-// The home page: what the experiment was, what the site is, and one card for each of the four pages.
+// The home page: what the experiment was, what the site is, and an index of the four pages.
+// The index is a list of rows, so that it does not look like the boxes of the loop.
 import type { SiteData } from "../../lib/content";
 import { PAGES } from "./Site";
 
@@ -13,7 +14,13 @@ export function HomePage({ data, home }: { data: SiteData; home: string }) {
 
       <section className="home-part" aria-labelledby="home-experiment">
         <h2 id="home-experiment">{text.experimentTitle}</h2>
-        <p>{text.context}</p>
+        <ul className="home-definitions">
+          {text.definitions.map((d) => (
+            <li key={d.word}>
+              <strong>{d.word}</strong>: {d.text}
+            </li>
+          ))}
+        </ul>
         {text.experiment.map((line) => (
           <p key={line}>{line}</p>
         ))}
@@ -22,19 +29,21 @@ export function HomePage({ data, home }: { data: SiteData; home: string }) {
 
       <section className="home-part" aria-labelledby="home-site">
         <h2 id="home-site">{text.siteTitle}</h2>
-        <p>{text.site}</p>
+        {text.site.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
         <ol className="cards">
           {PAGES.map((p, i) => (
             <li key={p.id}>
               <a className="card" href={`${home}${p.path}`}>
-                <span className="card-head">
-                  <span className="card-n">{i + 1}</span>
-                  <span className="card-name">{p.label}</span>
-                  <span className="card-arrow" aria-hidden="true">
-                    →
-                  </span>
+                <span className="card-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
+                <span className="card-name">{p.label}</span>
                 <span className="card-text">{text.cards[p.id]}</span>
+                <span className="card-arrow" aria-hidden="true">
+                  →
+                </span>
               </a>
             </li>
           ))}

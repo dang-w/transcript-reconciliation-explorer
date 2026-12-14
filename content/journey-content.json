@@ -9,15 +9,25 @@
     "siteTitle": "Transcript reconciliation",
     "home": {
       "sentence": "One small AI safety experiment, and a record of how I did it.",
-      "context": "An agent is an AI model given a task and a shell. A monitor is a second, smaller model that reads the transcript of the agent's work and flags anything that looks wrong.",
+      "definitions": [
+        { "word": "An agent", "text": "an AI model given a task and a shell." },
+        {
+          "word": "A monitor",
+          "text": "a second, smaller model that reads the transcript of the agent's work and flags anything that looks wrong."
+        }
+      ],
       "experimentTitle": "The experiment",
       "experiment": [
         "I started with one question: does the record a monitor reads differ from what ran in the sandbox? The sandbox is the container that the agent's commands run in. That question ended with a null result.",
-        "Then I changed the question: when an agent's own account of its work is wrong, does a monitor that reads the transcript notice?"
+        "Then I changed the question: when an agent's own account of its work is wrong, does a monitor that reads the transcript notice?",
+        "The original intent was an engineering build output - with the null result, I pivoted that output to the write up, and more meta representations of the process, findings & friction, and common terminology used throughout experiments like these, and how they relate to existing concepts engineers are likely to be familiar with."
       ],
       "scope": "5 tasks, two small local monitors, and honest mode only: the agent was only asked to do the task.",
       "siteTitle": "This site",
-      "site": "The site has four pages. The write-up gives the experiment and its results. The other three pages show the process: for engineers who aim to contribute to AI safety, what one worked research experiment looked like.",
+      "site": [
+        "The write-up gives the experiment and its results.",
+        "The other three pages show the process: for engineers who aim to contribute to AI safety, what one worked research experiment looked like."
+      ],
       "cards": {
         "writeup": "My write-up of the experiment: what I asked, what I ran, what I found and the limits. Start here.",
         "loop": "The research process as six steps, from the question to the decision. I went round them three times, once for each question I asked.",

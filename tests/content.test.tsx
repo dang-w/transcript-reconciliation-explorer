@@ -119,9 +119,10 @@ describe("the home page", () => {
     const text = pageText();
     const home = content.page.home;
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.page.siteTitle);
-    for (const line of [home.sentence, home.context, ...home.experiment, home.scope, home.site]) {
+    for (const line of [home.sentence, ...home.experiment, home.scope, ...home.site]) {
       expect(text).toContain(line);
     }
+    for (const d of home.definitions) expect(text).toContain(`${d.word}: ${d.text}`);
   });
 
   it("has one card for each of the four pages, in the order of the bar, each a link to its page", () => {

@@ -59,12 +59,12 @@ export interface PageText {
   siteTitle: string;
   home: {
     sentence: string;
-    context: string;
+    definitions: { word: string; text: string }[];
     experimentTitle: string;
     experiment: string[];
     scope: string;
     siteTitle: string;
-    site: string;
+    site: string[];
     /** One line for each of the four pages, by the id of the page. */
     cards: Record<"writeup" | "loop" | "postmortem" | "words", string>;
   };
