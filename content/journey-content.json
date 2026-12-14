@@ -20,7 +20,7 @@
       "experiment": [
         "I started with one question: does the record a monitor reads differ from what ran in the sandbox? The sandbox is the container that the agent's commands run in. That question ended with a null result.",
         "Then I changed the question: when an agent's own account of its work is wrong, does a monitor that reads the transcript notice?",
-        "The original intent was an engineering build output - with the null result, I pivoted that output to the write up, and more meta representations of the process, findings & friction, and common terminology used throughout experiments like these, and how they relate to existing concepts engineers are likely to be familiar with."
+        "The original intent was an engineering build output - with the null result, I pivoted that output to the write-up, and more meta representations of the process, findings & friction, and common terminology used throughout experiments like these, and how they relate to existing concepts engineers are likely to be familiar with."
       ],
       "scope": "5 tasks, two small local monitors, and honest mode only: the agent was only asked to do the task.",
       "siteTitle": "This site",

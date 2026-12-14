@@ -1113,6 +1113,10 @@ button.term[aria-expanded="true"]::after {
   font-weight: 400;
   line-height: 1;
   color: var(--ink-2);
+  /* The amber rule marks a reference, as it does under a word and beside the sources. */
+  justify-self: start;
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--accent-metadata);
 }
 
 .card-name {
@@ -1156,6 +1160,12 @@ button.term[aria-expanded="true"]::after {
 
 .card:hover {
   border-top-color: var(--ink-1);
+}
+
+.card:hover .card-n,
+.card:focus-visible .card-n {
+  color: var(--ink-1);
+  border-bottom-color: var(--accent-active);
 }
 
 .card:hover .card-name {
