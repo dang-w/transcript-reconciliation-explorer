@@ -28,7 +28,7 @@ const data = buildSiteData(content, pin, renderWriteup(markdown));
 /** The text as the page shows it: the backticks around code are marks, not text. */
 const shown = (text: string) => text.replaceAll("`", "");
 const pageText = () => (document.body.textContent ?? "").replace(/\s+/g, " ");
-const show = (page: PageId, home = page === "loop" ? "./" : "../") =>
+const show = (page: PageId, home = page === "home" ? "./" : "../") =>
   render(<Site data={data} page={page} home={home} />);
 
 beforeEach(() => {
@@ -89,14 +89,15 @@ describe("the data file of the site", () => {
 });
 
 describe("every page", () => {
-  it.each(["loop", "postmortem", "words", "writeup"] as const)(
-    "%s has one navigation bar with the four pages in order, and one main heading",
+  it.each(["home", "loop", "postmortem", "words", "writeup"] as const)(
+    "%s has one navigation bar with the home page and the four pages in order, and one main heading",
     (page) => {
       show(page);
       const links = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("link");
       expect(links.map((a) => a.textContent)).toEqual([
-        "The loop",
+        content.page.siteTitle,
         "Write-up",
+        "The loop",
         "Post-mortem",
         "Definitions",
       ]);
@@ -105,10 +106,48 @@ describe("every page", () => {
     },
   );
 
-  it.each(["loop", "postmortem", "words"] as const)("%s has no percent sign", (page) => {
+  it.each(["home", "loop", "postmortem", "words"] as const)("%s has no percent sign", (page) => {
     show(page);
     expect(pageText()).not.toContain("%");
     expect(pageText()).not.toMatch(/\bper ?cent\b/i);
+  });
+});
+
+describe("the home page", () => {
+  it("shows every text of its part of the content file", () => {
+    show("home");
+    const text = pageText();
+    const home = content.page.home;
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.page.siteTitle);
+    for (const line of [home.sentence, home.context, ...home.experiment, home.scope, home.site]) {
+      expect(text).toContain(line);
+    }
+  });
+
+  it("has one card for each of the four pages, in the order of the bar, each a link to its page", () => {
+    show("home");
+    const cards = within(screen.getByRole("main")).getAllByRole("link");
+    expect(cards.map((a) => a.getAttribute("href"))).toEqual([
+      "./write-up/",
+      "./loop/",
+      "./post-mortem/",
+      "./words/",
+    ]);
+    const home = content.page.home;
+    const lines = [home.cards.writeup, home.cards.loop, home.cards.postmortem, home.cards.words];
+    cards.forEach((card, i) => expect(card).toHaveTextContent(lines[i] ?? "missing"));
+    const bar = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("link");
+    expect(cards.map((a) => a.getAttribute("href"))).toEqual(
+      bar.slice(1).map((a) => a.getAttribute("href")),
+    );
+  });
+
+  it("marks itself in the bar", () => {
+    show("home");
+    expect(screen.getByRole("link", { name: content.page.siteTitle })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
 
@@ -133,9 +172,8 @@ describe("the loop page", () => {
       for (const count of box.counts) expect(text).toContain(count.id);
       for (const source of box.sources) expect(text).toContain(source);
     }
-    expect(text).toContain(content.page.siteTitle);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.page.loop.title);
     expect(text).toContain(content.page.loop.sentence);
-    expect(text).toContain(content.page.loop.scope);
     expect(text).toContain(content.page.loop.lapNote);
   });
 
@@ -218,7 +256,7 @@ describe("the loop page", () => {
     expect(box).toHaveTextContent(term.theDayItWasTested);
     expect(within(box).getByRole("link", { name: /in Definitions/ })).toHaveAttribute(
       "href",
-      "./words/#pilot",
+      "../words/#pilot",
     );
   });
 
@@ -316,7 +354,7 @@ describe("the post-mortem page", () => {
     const tag = screen
       .getAllByRole("link", { name: "Lap 3, step 4" })
       .find((a) => a.closest("li")?.textContent?.includes(line?.text ?? "missing"));
-    expect(tag).toHaveAttribute("href", "../?lap=3&step=4");
+    expect(tag).toHaveAttribute("href", "../loop/?lap=3&step=4");
   });
 
   it("sends a line for all laps to the first lap", () => {
@@ -325,7 +363,7 @@ describe("the post-mortem page", () => {
     show("postmortem");
     expect(screen.getByRole("link", { name: "All laps, step 2" })).toHaveAttribute(
       "href",
-      "../?lap=1&step=2",
+      "../loop/?lap=1&step=2",
     );
   });
 

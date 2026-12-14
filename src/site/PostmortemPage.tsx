@@ -61,7 +61,7 @@ export function PostmortemPage({ data, home }: { data: SiteData; home: string })
                       <p className="line-text">{inline(line.text)}</p>
                       {line.plate && <Plate plate={text.plate} caption={text.plateCaption} />}
                       <p className="line-tag">
-                        <a className="tag" href={`${home}?lap=${tag.lap}&step=${line.step}`}>
+                        <a className="tag" href={`${home}loop/?lap=${tag.lap}&step=${line.step}`}>
                           {tag.label}, step {line.step}
                         </a>
                       </p>

@@ -1,0 +1,45 @@
+// The home page: what the experiment was, what the site is, and one card for each of the four pages.
+import type { SiteData } from "../../lib/content";
+import { PAGES } from "./Site";
+
+export function HomePage({ data, home }: { data: SiteData; home: string }) {
+  const text = data.page.home;
+  return (
+    <>
+      <header className="intro">
+        <h1>{data.page.siteTitle}</h1>
+        <p className="intro-sentence">{text.sentence}</p>
+      </header>
+
+      <section className="home-part" aria-labelledby="home-experiment">
+        <h2 id="home-experiment">{text.experimentTitle}</h2>
+        <p>{text.context}</p>
+        {text.experiment.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+        <p className="home-scope">{text.scope}</p>
+      </section>
+
+      <section className="home-part" aria-labelledby="home-site">
+        <h2 id="home-site">{text.siteTitle}</h2>
+        <p>{text.site}</p>
+        <ol className="cards">
+          {PAGES.map((p, i) => (
+            <li key={p.id}>
+              <a className="card" href={`${home}${p.path}`}>
+                <span className="card-head">
+                  <span className="card-n">{i + 1}</span>
+                  <span className="card-name">{p.label}</span>
+                  <span className="card-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="card-text">{text.cards[p.id]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+}

@@ -1,6 +1,6 @@
 # transcript-reconciliation-explorer
 
-A site of four pages about one small AI safety experiment,
+A site about one small AI safety experiment,
 [transcript-reconciliation](https://github.com/dang-w/transcript-reconciliation).
 
 The experiment had two questions:
@@ -14,24 +14,25 @@ of the agent's work and flags anything that looks wrong.
 The experiment is small: 5 tasks, honest mode only, one agent model and two small local monitors. The site gives
 counts. It gives no rates.
 
-## The four pages
+## The pages
 
 | Page        | Address         | What it shows                                                                             |
 | ----------- | --------------- | ----------------------------------------------------------------------------------------- |
-| The loop    | `/`             | Six steps, from the question to the decision. I went round them three times, once per lap |
+| Home        | `/`             | What the experiment was, what the site is, and one card for each of the four pages        |
 | Write-up    | `/write-up/`    | My write-up of the experiment, word for word                                              |
+| The loop    | `/loop/`        | Six steps, from the question to the decision. I went round them three times, once per lap |
 | Post-mortem | `/post-mortem/` | What went well, what went wrong, and what I noticed only by reading the records           |
 | Definitions | `/words/`       | Four base words from the write-up, then ten research words with their use in this project |
 
-A lap is one question. `/?lap=2` opens the second lap. Each line of the post-mortem has a tag that opens its lap
+A lap is one question. `/loop/?lap=2` opens the second lap. An old address of a lap, `/?lap=2`, goes to the loop. Each line of the post-mortem has a tag that opens its lap
 and marks its step.
 
 ## Where the text comes from
 
-| File                           | What it holds                                              |
-| ------------------------------ | ---------------------------------------------------------- |
-| `content/journey-content.json` | All text of the loop, the post-mortem and the definitions  |
-| `content/writeup.md`           | The write-up. The site shows it and does not change a word |
+| File                           | What it holds                                                            |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `content/journey-content.json` | All text of the home page, the loop, the post-mortem and the definitions |
+| `content/writeup.md`           | The write-up. The site shows it and does not change a word               |
 
 ## How the numbers are checked
 

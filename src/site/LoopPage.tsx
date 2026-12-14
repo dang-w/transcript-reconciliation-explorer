@@ -1,7 +1,7 @@
-// Page 1, the loop: six fixed headings, three laps. A lap changes the six texts only.
+// The loop: six fixed headings, three laps. A lap changes the six texts only.
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import type { Count, SiteBox, SiteData, Term } from "../../lib/content";
-import { inline, Sources, TermEntry } from "./parts";
+import { inline, Intro, Sources, TermEntry } from "./parts";
 
 /** The lap of an address: "?lap=2" is the second lap. No lap, or a lap that does not exist, is the first. */
 export function lapOf(search: string, laps: number): number {
@@ -150,12 +150,7 @@ export function LoopPage({ data, home }: { data: SiteData; home: string }) {
 
   return (
     <>
-      <header className="intro">
-        <h1>{data.page.siteTitle}</h1>
-        <p className="intro-sentence">{data.page.loop.sentence}</p>
-        <p className="intro-context">{data.page.loop.context}</p>
-        <p className="intro-scope">{data.page.loop.scope}</p>
-      </header>
+      <Intro title={data.page.loop.title} sentence={data.page.loop.sentence} />
 
       <nav className="laps" aria-label="Laps">
         <ol>

@@ -13,9 +13,9 @@ if (root === null) throw new Error("the page has no root element");
 const page = root.dataset["page"] ?? "";
 if (!isPage(page)) throw new Error(`the root element names no page: "${page}"`);
 
-// An address of the old card views ("#/results/...") has no page here. It goes to the loop.
-if (page === "loop" && window.location.hash.startsWith("#/")) {
-  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+// The loop was the home page before. An old address of a lap ("/?lap=2&step=4") goes to the loop.
+if (page === "home" && new URLSearchParams(window.location.search).has("lap")) {
+  window.location.replace(`loop/${window.location.search}`);
 }
 
 createRoot(root).render(
