@@ -1,4 +1,5 @@
-// The home page: what the experiment was, what the site is, and an index of the four pages.
+// The home page: what the experiment was, what the site is, an index of the four pages,
+// and links to the records outside the site.
 // The index is a list of rows, so that it does not look like the boxes of the loop.
 import type { SiteData } from "../../lib/content";
 import { PAGES } from "./Site";
@@ -48,6 +49,18 @@ export function HomePage({ data, home }: { data: SiteData; home: string }) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="home-part" aria-labelledby="home-records">
+        <h2 id="home-records">{text.recordsTitle}</h2>
+        <ul className="records">
+          {text.records.map((r) => (
+            <li key={r.url}>
+              <a href={r.url}>{r.label}</a>
+              <span>{r.text}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

@@ -127,7 +127,9 @@ describe("the home page", () => {
 
   it("has one card for each of the four pages, in the order of the bar, each a link to its page", () => {
     show("home");
-    const cards = within(screen.getByRole("main")).getAllByRole("link");
+    const index = document.querySelector<HTMLElement>(".cards");
+    if (index === null) throw new Error("no index of pages");
+    const cards = within(index).getAllByRole("link");
     expect(cards.map((a) => a.getAttribute("href"))).toEqual([
       "./write-up/",
       "./loop/",
@@ -141,6 +143,16 @@ describe("the home page", () => {
     expect(cards.map((a) => a.getAttribute("href"))).toEqual(
       bar.slice(1).map((a) => a.getAttribute("href")),
     );
+  });
+
+  it("links to the repository of the pin and to each other record of the content file", () => {
+    show("home");
+    const records = content.page.home.records;
+    expect(records.map((r) => r.url)).toContain(pin.source);
+    for (const r of records) {
+      expect(screen.getByRole("link", { name: r.label })).toHaveAttribute("href", r.url);
+      expect(pageText()).toContain(r.text);
+    }
   });
 
   it("marks itself in the bar", () => {

@@ -33,7 +33,20 @@
         "loop": "The research process as six steps, from the question to the decision. I went round them three times, once for each question I asked.",
         "postmortem": "What went well, what went wrong, and what I noticed only by reading the records. Each line opens its step in the loop.",
         "words": "Four base words from the write-up, then ten research words, each with its use in this project."
-      }
+      },
+      "recordsTitle": "The records",
+      "records": [
+        {
+          "label": "The repository on GitHub",
+          "url": "https://github.com/dang-w/transcript-reconciliation",
+          "text": "The code, the pre-registrations, the results and the ledger of counts."
+        },
+        {
+          "label": "The dataset on Hugging Face",
+          "url": "https://huggingface.co/datasets/dang-w/transcript-reconciliation-logs",
+          "text": "The logs of runs A, B, C and D, of the monitor runs and of the replays."
+        }
+      ]
     },
     "loop": {
       "title": "The loop",

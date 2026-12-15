@@ -67,6 +67,9 @@ export interface PageText {
     site: string[];
     /** One line for each of the four pages, by the id of the page. */
     cards: Record<"writeup" | "loop" | "postmortem" | "words", string>;
+    recordsTitle: string;
+    /** Links to the records outside the site. */
+    records: { label: string; url: string; text: string }[];
   };
   loop: {
     title: string;

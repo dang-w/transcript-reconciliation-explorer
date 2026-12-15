@@ -1181,3 +1181,34 @@ button.term[aria-expanded="true"]::after {
     transition: none;
   }
 }
+
+/* The links to the records outside the site: a quiet list with the amber rule of a source. */
+
+.records {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 3px solid var(--accent-metadata);
+}
+
+.records li {
+  display: grid;
+  gap: 2px 24px;
+  padding: 5px 0;
+}
+
+.records a {
+  color: var(--ink-1);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.records span {
+  color: var(--ink-2);
+}
+
+@media (min-width: 56rem) {
+  .records li {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
